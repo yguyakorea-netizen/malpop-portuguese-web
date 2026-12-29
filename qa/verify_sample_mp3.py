@@ -410,7 +410,7 @@ def main():
                     p = os.path.join(shots_dir, 'b_vocab.png'); pg.screenshot(path=p); shots.append(('Vocab · olá SAMPLE MP3 voc-greet-01.mp3', p))
                     pg.locator('#tab-survival').click(); pg.wait_for_timeout(400); show('#survList .surv-card')
                     jclick('#survList .surv-card .act-loop'); pg.wait_for_timeout(350)
-                    p = os.path.join(shots_dir, 'c_survival.png'); pg.screenshot(path=p); shots.append(('Survival · 🔁 3x 1.0 → 0.8 → 1.0 MP3', p))
+                    p = os.path.join(shots_dir, 'c_survival.png'); pg.screenshot(path=p); shots.append(('Survival · 3x loop 1.0 → 0.8 → 1.0 MP3', p))
                     pg.evaluate("() => { try { window.MalPopPT.stopLoop(); } catch(e){} }"); pg.wait_for_timeout(200)
                     pg.locator('#tab-patterns').click(); pg.wait_for_timeout(400); show('#patList .pat-card')
                     jclick('#patList .pat-card .pat-ex .act-primary')
