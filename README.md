@@ -7,7 +7,7 @@ Real Brazilian Portuguese one pop at a time — a mobile-first, zero-build stati
 
 | # | Tab | Items | Notes |
 |---|-----|-------|-------|
-| 1 | 🔤 Sounds — pronunciation · nasal vowels · nh/lh/rr | 45 | 5 groups × 9 · 1.0x / 0.8x / 🔁 3x TTS |
+| 1 | 🔤 Sounds — pronunciation · nasal vowels · nh/lh/rr | 45 | 5 groups × 9 · first-exposure cards play native MP3 (1.0x / 0.8x / 🔁 3x), the rest smart-voice TTS |
 | 2 | 📚 Vocab | **6,000** | 30 categories = 10 × 50 + 10 new × 450 + 10 more × 100 (cozinhar · animais · clima · carro · musica · esporte · jardim · ciencia · beleza · escola) · 100 SAMPLE / 5,900 PRO · 10-language meanings · lazy chunks `data-vocab-2.js … data-vocab-12.js` (11 × 500, loaded on first Vocab open / global search) |
 | 3 | 🌡️ Vibe + 💘 Rizz + Vibe Lab Quiz | 100 + 200 | Vibe: 10 categories × 10 trios (300 lines) · Love & Rizz: 5 groups × 40 (Cute · Smooth · Classy · Crush · Couple) |
 | 4 | 🧩 Core Patterns | **3,300** | Beginner 1,100 · Travel/Daily 1,100 · Polite/Business 1,100 · 6,600 examples · base 300 + lazy `data-patterns-ext.js` (+3,000) |
@@ -23,12 +23,13 @@ Plus: 🔥 Daily 3-Min Quest + flame calendar · 🔁 Review Notebook (SRS 1·3�
 
 ## Files
 
-- `index.html`, `styles.css`, `app.js` — UI + logic (vanilla JS, no CDN, Web Speech API only; `?v=200` cache tails)
+- `index.html`, `styles.css`, `app.js` — UI + logic (vanilla JS, no CDN, Web Speech API only; `?v=200` cache tails) · `SAMPLE_AUDIO_MAP` maps the first free-SAMPLE card of every tab to a native MP3 (MP3-first playback, smart-voice TTS fallback)
 - Base (script-tagged): `data-pron.js` (45) · `data-vocab.js` (500 base + meta for 6,000 · 30 categories) · `data-vibe.js` (100) · `data-rizz.js` (200) · `data-patterns.js` (300 base + meta for 3,300) · `data-survival.js` (1,485) · `data-regional.js` (400) · `data-textbook.js` (270)
 - Lazy (injected on first need): `data-vocab-2.js … data-vocab-12.js` (5,500) · `data-patterns-ext.js` (3,000) · `data-survival-2.js` (1,000) · `data-connectors-100.js` (200 glue words)
+- `audio/sample/` — **154 native Brazilian Portuguese MP3 clips** (24 kHz mono 48 kbps · loudnorm −16 LUFS · trim 20/60 ms · Sulafat voice) for the free-SAMPLE first-exposure cards: Sounds 15 · Vocab 40 (20 SAMPLE categories × word+example) · Survival 42 (21 situations × 2) · Patterns 24 (3 levels × 4 × 2) · Vibe 6 · Rizz 6 · Regional 8 (BR + PT × 2 × us/other) · Textbook 4 · Glue 10 = **155 text keys / 154 files** (`"casa"` shared by `snd-pr-stress-01` + `voc-home-01`) · `SAMPLE_AUDIO_MAP` in `app.js` → MP3-first playback (playbackRate 1.0x / 0.8x / 0.75x, 🔁 3x 1.0→0.8→1.0) with the smart-voice Web Speech API as fallback for everything else
 - `assets/` — 3D Brazilian-flag Malpopi (WebP 256/512/mascot), favicons, PWA icons, `og-card.png` (1200×630, v2.0 · 13,000 · mini Brazil-flag Malpopi)
 - `privacy.html` (10 UI languages) · `manifest.json` · `capacitor.config.json` · `CNAME` (`pt.malpop.com`) · `robots.txt` · `sitemap.xml`
-- `qa/verify_13000.py` — Playwright QA (local + live; 1280×900 + 390×844 · 13,000 · 6,000 vocab · 2,485 survival · Pro lock)
+- `qa/verify_13000.py` — Playwright QA (local + live; 1280×900 + 390×844 · 13,000 · 6,000 vocab · 2,485 survival · Pro lock) · `qa/verify_smart_voice.py` — smart voice picker QA (local / --live) · `qa/verify_sample_mp3.py` — free-sample MP3 QA (local / --live · `qa/sample_mp3_manifest.json` = 155 keys → 154 files)
 - `qa/verify_v2.py` — legacy v2 QA script (kept for history)
 
 ## Local run & QA
@@ -36,6 +37,9 @@ Plus: 🔥 Daily 3-Min Quest + flame calendar · 🔁 Review Notebook (SRS 1·3�
 ```bash
 python3 -m http.server 8790                      # http://127.0.0.1:8790/
 python3 qa/verify_13000.py --target local        # → qa/out/report_13000_local.txt
+python3 qa/verify_smart_voice.py                 # → qa/out/report-smart-voice.txt (20 checks)
+python3 qa/verify_sample_mp3.py                  # → qa/out/report_sample_mp3.txt (30 checks)
+python3 qa/verify_sample_mp3.py --live           # live QA + evidence downloads/pt-sample-mp3-live-2026-12-30.png
 python3 qa/verify_13000.py --target live         # same against https://pt.malpop.com/ + evidence screenshot
                                                  # → downloads/malpop-pt-13k-live-2026-12-30.png
 ```

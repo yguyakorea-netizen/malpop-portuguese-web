@@ -119,7 +119,14 @@ def ctx_with_fake(b, voices, viewport=(390, 844)):
 
 def first_speak_click(pg):
     pg.wait_for_function("() => Array.from(document.querySelectorAll('[data-speak]')).some(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; })", timeout=8000)
-    okc = pg.evaluate("() => { const el = Array.from(document.querySelectorAll('[data-speak]')).find(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }); if (!el) return false; el.scrollIntoView({ block: 'center' }); el.click(); return true; }")
+    # v2.7: free-sample cards that have a native MP3 (audio/sample/*.mp3) play <audio> first.
+    # For the Web-Speech smart-voice checks pick a visible [data-speak] without an MP3 (TTS path / fallback).
+    okc = pg.evaluate("""() => {
+      const vis = Array.from(document.querySelectorAll('[data-speak]')).filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+      const m = window.MalPopPT;
+      const el = vis.find(e => !(m && m.sampleAudioFile && m.sampleAudioFile(e.getAttribute('data-speak')))) || vis[0];
+      if (!el) return false; el.scrollIntoView({ block: 'center' }); el.click(); return true;
+    }""")
     pg.wait_for_timeout(200)
     return okc
 
