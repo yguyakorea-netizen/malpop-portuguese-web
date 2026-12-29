@@ -1,38 +1,42 @@
-# MalPop Portuguese — pt.malpop.com (v1.0)
+# MalPop Portuguese — pt.malpop.com (v2.0 · 11,000 items)
 
 Real Brazilian Portuguese one pop at a time — a mobile-first, zero-build static web app for **10 learner UI languages**
-(`en · ko · ja · zh · es · th · fr · de · id · pt`). 12대장 12호기 (피날레).
+(`en · ko · ja · zh · es · th · fr · de · id · pt`).
 
 ## Tabs (9)
 
 | # | Tab | Items | Notes |
 |---|-----|-------|-------|
-| 1 | 🔤 Sounds — nasal vowels · nh · lh · rr | 45 | 5 groups × 9: nasal ã·õ·ão · vowels & accents · tricky consonants (nh · lh · ç · r/rr · ch · x · j/g) · stress & accent marks · Brazil vs Portugal sounds · 1.0x / 0.8x / 🔁 3x TTS |
-| 2 | 📚 Vocab | 500 | 10 categories × 50 · 50 SAMPLE / 450 PRO · 10-language meanings |
-| 3 | 🌡️ Vibe + 💘 Rizz + Vibe Lab Quiz | 50 + 30 | 10 categories × 5 temperature trios · 3 rizz vibes × 10 |
-| 4 | 🧩 Core Patterns | 300 | Beginner 100 · Travel 100 · Polite 100 · 600 examples (2 per pattern) |
-| 5 | 🧳 Travel Survival | 240 | 9 situations · top 🚨 `tel:` bar 190 · 192 · 193 · 112 · 9:16 emergency wallpaper (canvas, Share) · Klook partner card |
-| 6 | 🇧🇷 Brazil (BR) vs Portugal (PT) | 100 | Brazil 50 · Portugal 50 · ônibus/autocarro · trem/comboio · banheiro/casa de banho · você/tu |
-| 7 | 📚 Textbook vs Real | 60 | 12 SAMPLE / 48 PRO |
-| 8 | 🔗 Glue Words | 100 | lazy `data-connectors-100.js` · connectors · adverbs · fillers · BR↔PT pairs · linking phrases (5 × 20) · easy meaning in 10 languages |
+| 1 | 🔤 Sounds — pronunciation · nasal vowels · nh/lh/rr | 45 | 5 groups × 9 · 1.0x / 0.8x / 🔁 3x TTS |
+| 2 | 📚 Vocab | **5,000** | 20 categories = 10 × 50 + 10 new × 450 · 50 SAMPLE / 4,950 PRO · 10-language meanings · lazy chunks `data-vocab-2.js … data-vocab-10.js` (9 × 500, loaded on first Vocab open / global search) |
+| 3 | 🌡️ Vibe + 💘 Rizz + Vibe Lab Quiz | 100 + 200 | Vibe: 10 categories × 10 trios (300 lines) · Love & Rizz: 5 groups × 40 (Cute · Smooth · Classy · Crush · Couple) |
+| 4 | 🧩 Core Patterns | **3,300** | Beginner 1,100 · Travel/Daily 1,100 · Polite/Business 1,100 · 6,600 examples · base 300 + lazy `data-patterns-ext.js` (+3,000) |
+| 5 | 🧳 Travel Survival | **1,485** | 11 situations (airport · immigration · hotel · restaurant · taxi · café · shopping · hospital · emergency · transport · phone) + 🚨 `tel:` bar 190 · 192 · 193 · 112 · 9:16 emergency wallpaper · Klook card |
+| 6 | 🇧🇷 Brazil vs 🇵🇹 Portugal | **400** | 200 per region — vocabulary, grammar and usage pairs |
+| 7 | 📚 Textbook vs Real | **270** | 60 original + 210 = 7 everyday situations × 30 things |
+| 8 | 🔗 Glue Words | **200** | 5 categories × 40 (connectors · adverbs · fillers · BR↔PT pairs · linking phrases) · easy meaning in 10 languages |
 | 9 | 🎮 Survival Quiz | 5 levels × 8 Q | vocabulary → café & shopping → travel & hotel → Brazil vs Portugal → textbook vs real |
 
-Plus: 🔥 Daily 3-Min Quest + flame calendar (weekly freeze) · 🔁 Review Notebook (SRS 1·3·7·14 days) ·
-🎧 Handsfree listening · 🔍 Global search (**1,425** items) · 🎙️ Pro mic voice search · cream `#FBF5EA` light-only theme.
+Plus: 🔥 Daily 3-Min Quest + flame calendar · 🔁 Review Notebook (SRS 1·3·7·14 days) · 🎧 Hands-free listening ·
+🔍 Global instant search (**11,000** items = 45 + 5,000 + 100 + 200 + 3,300 + 1,485 + 400 + 270 + 200) ·
+🎙️ Pro mic voice search · cream `#FBF5EA` light-only theme · `← MalPop` hub link · notranslate.
 
 ## Files
 
-- `index.html`, `styles.css`, `app.js` — UI + logic (vanilla JS, no CDN, Web Speech API only)
-- `data-pron.js` (45) · `data-vocab.js` (500) · `data-vibe.js` (50) · `data-rizz.js` (30) · `data-patterns.js` (300) · `data-survival.js` (240) · `data-regional.js` (100) · `data-textbook.js` (60) · `data-connectors-100.js` (100, lazy)
-- `assets/` — 3D Brazilian-flag Malpopi (WebP 256/512/mascot), favicons, PWA icons, `og-card.png` (1200×630)
-- `privacy.html` (10 UI languages) · `manifest.json` · `capacitor.config.json` (`com.onvia.malpopportuguese`) · `CNAME` (`pt.malpop.com`) · `robots.txt` · `sitemap.xml`
-- `qa/verify_site.py` — self-contained Playwright QA (390×844 + 1280×900)
+- `index.html`, `styles.css`, `app.js` — UI + logic (vanilla JS, no CDN, Web Speech API only; `?v=200` cache tails)
+- Base (script-tagged): `data-pron.js` (45) · `data-vocab.js` (500 base + meta for 5,000) · `data-vibe.js` (100) · `data-rizz.js` (200) · `data-patterns.js` (300 base + meta for 3,300) · `data-survival.js` (1,485) · `data-regional.js` (400) · `data-textbook.js` (270)
+- Lazy (injected on first need): `data-vocab-2.js … data-vocab-10.js` (4,500) · `data-patterns-ext.js` (3,000) · `data-connectors-100.js` (200 glue words)
+- `assets/` — 3D Brazilian-flag Malpopi (WebP 256/512/mascot), favicons, PWA icons, `og-card.png` (1200×630, v2.0 · 11,000 · mini Brazil-flag Malpopi)
+- `privacy.html` (10 UI languages) · `manifest.json` · `capacitor.config.json` · `CNAME` (`pt.malpop.com`) · `robots.txt` · `sitemap.xml`
+- `qa/verify_v2.py` — Playwright QA (40 checks, local + live; 1280×900 + 390×844)
 
 ## Local run & QA
 
 ```bash
-python3 -m http.server 8790            # http://127.0.0.1:8790/
-python3 qa/verify_site.py              # → qa/out/report.txt + downloads/malpop-pt-v1-0-preview-2026-12-28.png
+python3 -m http.server 8790                      # http://127.0.0.1:8790/
+python3 qa/verify_v2.py --target local           # 40/40 → qa/out/report_v2_local.txt
+python3 qa/verify_v2.py --target live            # same against https://pt.malpop.com/ + evidence screenshot
+                                                 # → downloads/malpop-pt-11k-live-2026-12-29.png
 ```
 
-Deploy target: GitHub Pages + custom domain `pt.malpop.com` (CNAME included).
+Deploy target: GitHub Pages (`main` push) + custom domain `pt.malpop.com` (CNAME).
