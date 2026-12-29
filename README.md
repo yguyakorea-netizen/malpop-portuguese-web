@@ -29,7 +29,7 @@ Plus: 🔥 Daily 3-Min Quest + flame calendar · 🔁 Review Notebook (SRS 1·3�
 - `assets/` — 3D Brazilian-flag Malpopi (WebP 256/512/mascot), favicons, PWA icons, `og-card.png` (1200×630, v2.0 · 13,000 · mini Brazil-flag Malpopi)
 - `privacy.html` (10 UI languages) · `manifest.json` · `capacitor.config.json` · `CNAME` (`pt.malpop.com`) · `robots.txt` · `sitemap.xml`
 - `qa/verify_13000.py` — Playwright QA (local + live; 1280×900 + 390×844 · 13,000 · 6,000 vocab · 2,485 survival · Pro lock)
-- `qa/verify_v2.py` — legacy 11,000-item QA (kept for history)
+- `qa/verify_v2.py` — legacy v2 QA script (kept for history)
 
 ## Local run & QA
 
