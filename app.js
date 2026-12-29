@@ -114,7 +114,7 @@
   function vocById(id) { var r = null; vocabData().items.forEach(function (x) { if (x.id === id) r = x; }); return r; }
 
   /* Vocab lazy chunks — data-vocab.js ships the first 500 words; 2,500 more arrive via data-vocab-2.js … data-vocab-6.js */
-  var VOC_CHUNKS = ['data-vocab-2.js?v=200', 'data-vocab-3.js?v=200', 'data-vocab-4.js?v=200', 'data-vocab-5.js?v=200', 'data-vocab-6.js?v=200', 'data-vocab-7.js?v=200', 'data-vocab-8.js?v=200', 'data-vocab-9.js?v=200', 'data-vocab-10.js?v=200'];
+  var VOC_CHUNKS = ['data-vocab-2.js?v=201', 'data-vocab-3.js?v=201', 'data-vocab-4.js?v=201', 'data-vocab-5.js?v=201', 'data-vocab-6.js?v=201', 'data-vocab-7.js?v=201', 'data-vocab-8.js?v=201', 'data-vocab-9.js?v=201', 'data-vocab-10.js?v=201'];
   var vocChunkState = 0, vocChunkCbs = [];
   function vocabReady() {
     var V = window.MALPOP_PT_VOCAB;
