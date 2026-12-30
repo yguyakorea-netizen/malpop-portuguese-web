@@ -188,6 +188,12 @@ def run(target):
         # ── global search: open (auto loads all lazy packs) ──
         pg.click('#gSearchBtn')
         pg.wait_for_timeout(600)
+        # the start text renders on open from the base index, then re-renders to 16,000 once the lazy packs finish loading
+        try:
+            pg.wait_for_function("() => ((document.getElementById('gsResults') || {}).textContent || '').indexOf('16,000') !== -1", timeout=30000)
+        except Exception:
+            pass
+        pg.wait_for_timeout(200)
         start_txt = pg.text_content('#gsResults')
         check('[%s] Global search start text shows 16,000 items' % target, '16,000' in (start_txt or ''), (start_txt or '')[:90])
         ok = False
