@@ -3418,7 +3418,7 @@
     }
   }
 
-  /* ═══════════════ VIBE SLIDER (50) + RIZZ (30) ═══════════════ */
+  /* ═══════════════ VIBE SLIDER (100) + RIZZ (200) ═══════════════ */
   function vbFiltered() {
     var items = vibeData().items;
     if (state.vibeCat === 'all') return items;
@@ -3639,7 +3639,7 @@
        "flame freeze" (1 per week, refilled every Monday); otherwise the streak simply starts again — no punishment, no energy.
      · Review Notebook: localStorage malpop_pt_srs_v1 {items:{id:{box,due,wrong,right,seen,ko,rom,meaning,src}}, day:{date,count}}
        Spacing 1 → 3 → 7 → 14 days. Correct → next stage; wrong → back to 1 day. Free 10 reviews a day, unlimited with Pro.
-     · Vibe Lab Quiz: 🌡️ active quiz built from the 50 Vibe sets (data-vibe.js).
+     · Vibe Lab Quiz: 🌡️ active quiz built from the 100 Vibe sets (data-vibe.js).
        5 questions a day → 3 choices (temperature or sentence) → wrong answer explains why, 1.0x / 0.8x listen,
        3-temperature comparison, ⭐ save this set, and the missed sentence lands in the Review Notebook.
        Pro unlocks unlimited rounds across all 50 situations. */
@@ -4102,7 +4102,7 @@
     host.innerHTML = top;
   }
 
-  /* ───────── 🌡️ Vibe Lab Quiz — active quiz on the 50 Vibe sets ───────── */
+  /* ───────── 🌡️ Vibe Lab Quiz — active quiz on the 100 Vibe sets ───────── */
   function toneSets() { return vibeData().items; }
   function toneById(id) { return vbById(id); }
   function ensureTone(cb) { if (cb) cb(); }
