@@ -37,6 +37,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="styles.css?v=20261230btn">
+<style id="rizzQuickCss">
+  .rizz-quick { margin: 8px 16px 0; display: flex; justify-content: center; }
+  .rizz-quick-chip { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #FFB38A; background: linear-gradient(135deg, #FFF6EF, #FFE3D1); color: #B23A00; font: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; box-shadow: 0 3px 8px -4px rgba(255,94,26,.45); cursor: pointer; white-space: nowrap; max-width: 100%; }
+  .rizz-quick-chip:active { transform: scale(.98); }
+</style>
   <meta name="naver-site-verification" content="0a7c20d33762b587f6f5f72bf5da0d585a096713" />
 <!-- 👑 MalPop Chairman VIP pass (SHA-256 digest only — token never stored in source) -->
 <script id="vipPass">
@@ -211,6 +216,11 @@
     </div>
   </section>
 
+  <!-- 💘 Rizz quick-jump chip → Vibe tab · Rizz mode (10 UI languages · data-i18n="rizzChip") -->
+  <div class="rizz-quick" id="rizzQuick">
+    <button class="rizz-quick-chip" type="button" id="rizzChip" data-i18n="rizzChip">💘 Rizz · 200</button>
+  </div>
+
   <!-- 🔥 Daily 3-Min Quest + Flame Calendar — JS-rendered, persisted in localStorage malpop_pt_quest_v2 -->
   <section class="quest" id="questBar" aria-label="Daily 3-Min Quest"></section>
 
@@ -267,7 +277,7 @@
       <div class="empty" id="vocEmpty" hidden></div>
     </section>
 
-    <!-- ═══════════ TAB 3 · VIBE SLIDER (50) + RIZZ (30 = 3 vibes × 10) ═══════════ -->
+    <!-- ═══════════ TAB 3 · VIBE SLIDER (50) + RIZZ (200 = 5 groups × 40) ═══════════ -->
     <section class="panel" id="panel-vibe" role="tabpanel" aria-labelledby="tab-vibe" hidden>
       <div class="panel-head">
         <h2 id="vibeTitleEl" data-i18n="vibeTitle">Vibe Slider — 100 temperature trios</h2>
@@ -278,7 +288,7 @@
       </div>
       <div class="seg" role="group" id="vibeSeg" data-i18n-aria="vibeSegAria">
         <button class="seg-btn is-active" type="button" data-vibe-mode="slider" id="vibeSegSlider" aria-pressed="true" data-i18n="vibeSegSlider">🌡️ Slider · 50</button>
-        <button class="seg-btn" type="button" data-vibe-mode="rizz" id="vibeSegRizz" aria-pressed="false" data-i18n="vibeSegRizz">💘 Rizz · 30</button>
+        <button class="seg-btn" type="button" data-vibe-mode="rizz" id="vibeSegRizz" aria-pressed="false" data-i18n="vibeSegRizz">💘 Rizz · 200</button>
       </div>
       <div id="vibeSliderWrap">
         <div class="pills" id="vibePills" aria-label="Category filter"></div>
@@ -295,7 +305,7 @@
         <div class="pills" id="rizzPills" aria-label="Vibe filter"></div>
         <div class="cat-banner" id="rizzBanner"></div>
         <div class="list-meta">
-          <span class="count" id="rizzCount">30</span>
+          <span class="count" id="rizzCount">200</span>
           <span id="rizzHint" data-i18n="metaHint"></span>
         </div>
         <div class="card-list" id="rizzList"></div>
@@ -564,6 +574,6 @@
 <script src="data-vibe.js?v=200"></script>
 <script src="data-rizz.js?v=200"></script>
 <script src="data-regional.js?v=200"></script>
-<script src="app.js?v=20261230b2pro1500"></script>
+<script src="app.js?v=20261230rizz70"></script>
 </body>
 </html>
