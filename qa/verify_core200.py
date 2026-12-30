@@ -4,7 +4,7 @@
 
 Checks
   A. Repo: audio/sample 354 files (154 legacy + 200 new: Survival 100 sv/svx/svy · Patterns 100 pt-*-ex*) ·
-     SAMPLE_AUDIO_MAP 354 keys → 354 unique files · legacy 154 entries byte-identical · index.html app.js?v=20261230core200 ·
+     SAMPLE_AUDIO_MAP 354 keys → 354 unique files · legacy 154 entries byte-identical · index.html app.js?v=20261230b2pro500 ·
      styles.css?v=20261230btn · privacy.html · id="vipPass" untouched
   B. Local/LIVE HTTP: all 354 sample MP3 return 200 · new 200 map entries resolve to audio/sample/<id>.mp3
   C. UI: Survival sv-airport-03 Listen 1.0x → 0.8x → 🔁 3x loop (1.0→0.8→1.0) · new ext3 situation banco2 svy-banco2-001
@@ -19,7 +19,7 @@ import argparse, functools, http.server, json, os, re, socketserver, sys, thread
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LIVE = 'https://pt.malpop.com/'
-VER = 'app.js?v=20261230core200'
+VER = 'app.js?v=20261230b2pro500'
 PRO_KEY = 'malpop_pt_pro_v1'
 PRO_VAL = json.dumps({"pro": True, "plan": "vip", "checkedAt": 1})
 BAK = '/workspace/work-pt-core200/app.js.bak'
