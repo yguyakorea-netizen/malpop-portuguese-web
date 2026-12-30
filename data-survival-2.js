@@ -1,4 +1,4 @@
-/* MalPop Portuguese — 🧳 Travel Survival extension (+1,000 phrases · 10 new situations × 100 → 2,485 total · 21 situations).
+/* MalPop Portuguese — 🧳 Travel Survival extension (+1,000 phrases · 10 new situations × 100 · part of the 3,485 total · 29 situations with data-survival-3.js).
    🏦 Bank & Exchange · 🗺️ Sightseeing & Tours · 🚗 Car Rental & Driving · 🚓 Lost & Police Report · 🏠 Apartment & Long Stay ·
    🍸 Nightlife & Friends · 📦 Post Office & Parcels · 🎟️ Tickets & Events · 💇 Salon & Barbershop · 🏋️ Gym & Sports Club.
    SAMPLE: first 5 phrases of every new situation (50) · PRO: the other 950. Lazy-loaded (data-survival-2.js) — never on initial load.

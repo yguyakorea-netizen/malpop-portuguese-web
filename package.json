@@ -1,15 +1,15 @@
 {
   "name": "malpop-portuguese-web",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
-  "description": "MalPop Portuguese v2.0 — 13,000-item mobile-first Brazilian Portuguese learning web app for 10 learner UI languages (Capacitor/Android-ready, zero build step).",
+  "description": "MalPop Portuguese v2.0 — 16,000-item mobile-first Brazilian Portuguese learning web app for 10 learner UI languages (Capacitor/Android-ready, zero build step).",
   "scripts": {
     "serve": "python3 -m http.server 8790",
-    "qa": "python3 qa/verify_13000.py --target local",
+    "qa": "python3 qa/verify_16000.py --target local",
     "cap:add:android": "npx cap add android",
     "cap:sync": "npx cap sync android",
     "cap:open:android": "npx cap open android",
-    "qa:live": "python3 qa/verify_13000.py --target live",
+    "qa:live": "python3 qa/verify_16000.py --target live",
     "qa:v2": "python3 qa/verify_v2.py --target local"
   },
   "dependencies": {
