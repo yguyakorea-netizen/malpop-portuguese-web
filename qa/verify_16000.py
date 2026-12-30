@@ -6,7 +6,7 @@ Checks: 16,000 global search (Vocab 7,000 · Patterns 4,300 · Survival 3,485) �
 lazy packs (vocab chunks 13–14 · data-patterns-ext2.js · data-survival-3.js) ·
 10-language data integrity (vocab meanings + example translations + survival phrases) ·
 Pro lock on the new packs · 10 UI languages · desktop + mobile (0 console errors · 0 overflow) ·
-sample MP3 regression (154 clips HTTP 200) · smart-voice regression · Glue Words MP3 mapping report ·
+sample MP3 regression (354 clips HTTP 200) · smart-voice regression · Glue Words MP3 mapping report ·
 repo-side: 'Business English' / wrong-language labels grep = 0 · 16,000 unification.
 
 Usage: python3 qa/verify_16000.py --target local | --target live
@@ -142,8 +142,8 @@ def repo_checks(target):
           all(w not in app + idx + man + pkg + rdm for w in
               ('Business English', 'Inglês natural', 'Inglés natural', 'Anglais naturel', 'Natürliches Englisch',
                '自然英语', '自然な英語', '自然스러운', 'ภาษาอังกฤษธรรมชาติ', 'Business-Englisch', '영어', '英語')))
-    check('[%s] repo: index.html meta 16,000 · og-card ?v=16000 · app.js?v=20261230-16k' % target,
-          '16,000 items' in idx and 'og-card.png?v=16000' in idx and 'app.js?v=20261230-16k' in idx)
+    check('[%s] repo: index.html meta 16,000 · og-card ?v=16000 · app.js?v=20261230core200' % target,
+          '16,000 items' in idx and 'og-card.png?v=16000' in idx and 'app.js?v=20261230core200' in idx)
     check('[%s] repo: manifest + package show 16,000' % target, '16,000-item' in pkg and '16,000 items' in man)
     files = ['data-vocab-13.js', 'data-vocab-14.js', 'data-patterns-ext2.js', 'data-survival-3.js']
     check('[%s] repo: new lazy packs exist and are wired' % target,
@@ -351,7 +351,7 @@ def run(target):
         check('[%s] Mobile — zero console / page errors' % target, not m_errs, m_errs[:5])
         mctx.close()
 
-        # ── sample MP3 HTTP regression (154 files) ──
+        # ── sample MP3 HTTP regression (354 files: 154 legacy + 200 core-200) ──
         man = json.load(open(os.path.join(ROOT, 'qa', 'sample_mp3_manifest.json'), encoding='utf-8'))
         uniq_rows = [r for r in man['rows'] if r['id'] == r['owner']]
         bad_http = []
@@ -365,7 +365,7 @@ def run(target):
                     bad_http.append((c['file'], r.status, len(b)))
             except Exception as e:  # noqa: BLE001
                 bad_http.append((c['file'], str(e)[:60]))
-        check('[%s] Sample MP3 regression: 154 clips HTTP 200 (audio/sample/*.mp3)' % target, len(bad_http) == 0, bad_http[:4])
+        check('[%s] Sample MP3 regression: 354 clips HTTP 200 (audio/sample/*.mp3)' % target, len(bad_http) == 0, bad_http[:4])
 
         # ── Glue Words MP3 mapping report ──
         gw_map = pg.evaluate("() => { const M = window.MalPopPT; const GW = M.connectorsData(); const map = M.sampleAudioMap || {}; return {total: GW.items.length, sample: GW.items.filter(x => x.tier === 'sample').length, mappedWord: GW.items.filter(x => map[x.en]).map(x => x.id), mappedEx: GW.items.filter(x => map[x.ex]).map(x => x.id)}; }")

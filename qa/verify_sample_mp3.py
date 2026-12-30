@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""MalPop Portuguese — free-sample native MP3 QA (audio/sample/*.mp3 · 154 files · MP3-first playback).
+"""MalPop Portuguese — free-sample native MP3 QA (audio/sample/*.mp3 · 354 files · MP3-first playback · 154 legacy + 200 core-200).
 
 Covers the v2.7 audio upgrade (local or --live):
-  • every audio/sample/*.mp3 in the map (window.MalPopPT.sampleAudioMap · 154) is HTTP 200 · > 800 B
-  • sampleAudioFile resolves all 155 manifest keys (1 shared key: "casa" — Sounds stress + Vocab home)
+  • every audio/sample/*.mp3 in the map (window.MalPopPT.sampleAudioMap · 354) is HTTP 200 · > 800 B
+  • sampleAudioFile resolves all 355 manifest keys (1 shared key: "casa" — Sounds stress + Vocab home · 154 unique keys)
   • speak(): MP3 first with playbackRate 1.0x / 0.8x / 0.75x → speechSynthesis fallback for unmapped text
   • UI: Sounds (detail word + example + tile) · Vocab (word + example) · Survival (🔊 / 🐢 0.8x / 🔁 3x 1.0→0.8→1.0)
         Patterns · Vibe (polite → casual) · Rizz · Regional (us + other) · Textbook (textbook + real) · Glue (word + example)
@@ -28,7 +28,7 @@ MAN = json.load(open(os.path.join(HERE, 'sample_mp3_manifest.json'), encoding='u
 ROWS = MAN['rows']
 UNIQ = [r for r in ROWS if r['id'] == r['owner']]
 KEYS = sorted({r['key'] for r in ROWS})
-assert len(ROWS) == 155 and len(UNIQ) == 154 and len(KEYS) == 154
+assert len(ROWS) == 355 and len(UNIQ) == 354 and len(KEYS) == 354
 
 results = []
 
@@ -98,7 +98,7 @@ def http_check(base, label):
             if r.status != 200 or len(b) < 800: bad.append((c['file'], r.status, len(b)))
         except Exception as e:
             bad.append((c['file'], str(e)[:40]))
-    check('%s: 154 sample MP3 HTTP 200 (audio/sample/*.mp3)' % label, len(bad) == 0, bad[:5])
+    check('%s: 354 sample MP3 HTTP 200 (audio/sample/*.mp3)' % label, len(bad) == 0, bad[:5])
 
 
 def main():
@@ -115,11 +115,11 @@ def main():
     if live:
         base = LIVE
         http_check(LIVE, 'LIVE')
-        app = urllib.request.urlopen(LIVE + 'app.js?v=20261230sample', timeout=20).read().decode('utf-8', 'ignore')
+        app = urllib.request.urlopen(LIVE + 'app.js?v=20261230core200', timeout=20).read().decode('utf-8', 'ignore')
         idx = urllib.request.urlopen(LIVE + '?qa=' + str(int(time.time())), timeout=20).read().decode('utf-8', 'ignore')
-        check('LIVE: app.js?v=20261230sample · SAMPLE_AUDIO_MAP 154 · index.html cache-bust',
-              'app.js?v=20261230sample' in idx and app.count('audio/sample/') >= 154 and 'SAMPLE_AUDIO_MAP' in app,
-              [app.count('audio/sample/'), 'app.js?v=20261230sample' in idx])
+        check('LIVE: app.js?v=20261230core200 · SAMPLE_AUDIO_MAP 354 · index.html cache-bust',
+              'app.js?v=20261230core200' in idx and app.count('audio/sample/') >= 354 and 'SAMPLE_AUDIO_MAP' in app,
+              [app.count('audio/sample/'), 'app.js?v=20261230core200' in idx])
     else:
         srv, port = start_server()
         base = 'http://127.0.0.1:%d/' % port
@@ -148,11 +148,11 @@ def main():
               appSrc: (document.querySelector('script[src*="app.js"]') || {}).getAttribute ? document.querySelector('script[src*="app.js"]').getAttribute('src') : '',
               pro: window.MalPopPT ? window.MalPopPT.isPro() : null
             })""")
-            check('API: MalPopPT.sampleAudioMap 154 · app.js?v=20261230sample · Pro locked (false)',
-                  info['hasPT'] and info['map'] == 154 and info['appSrc'] == 'app.js?v=20261230sample' and info['pro'] is False, info)
+            check('API: MalPopPT.sampleAudioMap 354 · app.js?v=20261230core200 · Pro locked (false)',
+                  info['hasPT'] and info['map'] == 354 and info['appSrc'] == 'app.js?v=20261230core200' and info['pro'] is False, info)
 
             miss = pg.evaluate("""(keys) => { const out = []; for (const k of keys) { if (!window.MalPopPT.sampleAudioFile(k)) out.push(k); } return out; }""", KEYS)
-            check('API: sampleAudioFile resolves all 155 manifest keys (154 unique files)', len(miss) == 0, miss[:8])
+            check('API: sampleAudioFile resolves all 355 manifest keys (354 unique files)', len(miss) == 0, miss[:8])
 
             # 3) speak(): MP3 1.0x / 0.8x / 0.75x
             pg.evaluate("() => { window.__audioLog.length = 0; window.__ttsLog.length = 0; }")
@@ -347,8 +347,8 @@ def main():
                   [l['src'].split('/')[-1] for l in log])
 
             # 14) preserve: 13,000 search index · counts · Pro gating
-            pg.evaluate("() => { const M = window.MalPopPT; ['patx','survx','con'].forEach(k => M.ensureData(k, function(){})); M.loadVocabChunks(function(){}); }")
-            pg.wait_for_timeout(3500)
+            pg.evaluate("() => { const M = window.MalPopPT; ['patx','patx2','survx','survx2','con'].forEach(k => M.ensureData(k, function(){})); M.loadVocabChunks(function(){}); }")
+            pg.wait_for_timeout(4500)
             st = pg.evaluate("""() => {
               const M = window.MalPopPT;
               return { pro: M.isPro(),
@@ -361,8 +361,8 @@ def main():
                        pr: M.pronData().items.length,
                        gs: M.gsRefresh().length };
             }""")
-            check('보존: Pro 잠금(비Pro) · Vocab 6,000 · Patterns 3,300 · Survival 2,485 · Regional 400 · Textbook 270 · Glue 200 · Sounds 45 · 검색 13,000',
-                  st['pro'] is False and st['voc'] == 6000 and st['pat'] == 3300 and st['sv'] == 2485 and st['rg'] == 400 and st['tb'] == 270 and st['gw'] == 200 and st['pr'] == 45 and st['gs'] == 13000, st)
+            check('보존: Pro 잠금(비Pro) · Vocab 7,000 · Patterns 4,300 · Survival 3,485 · Regional 400 · Textbook 270 · Glue 200 · Sounds 45 · 검색 16,000',
+                  st['pro'] is False and st['voc'] == 7000 and st['pat'] == 4300 and st['sv'] == 3485 and st['rg'] == 400 and st['tb'] == 270 and st['gw'] == 200 and st['pr'] == 45 and st['gs'] == 16000, st)
 
             # 15) audio responses all 200
             bad_audio = [u for u, s in audio_resp if s not in (200, 206)]
@@ -451,7 +451,7 @@ def main():
                     H = hdr + sum(max(i.height for _, i in r) + cap_h for r in rows) + imd.height + 78
                     out = Image.new('RGB', (W, H), (251, 245, 234)); dr = ImageDraw.Draw(out)
                     dr.rectangle([0, 0, W, 40], fill=(21, 36, 63))
-                    dr.text((14, 7), 'pt.malpop.com · LIVE · v2.7 sample MP3 · 154 files · 155 keys · Sulafat 24k/48k −16 LUFS', font=font_s, fill=(251, 245, 234))
+                    dr.text((14, 7), 'pt.malpop.com · LIVE · v2.7 sample MP3 · 354 files · 355 keys · Sulafat 24k/48k −16 LUFS', font=font_s, fill=(251, 245, 234))
                     y = hdr
                     for r in rows:
                         x = 8
