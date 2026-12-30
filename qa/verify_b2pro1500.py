@@ -9,7 +9,7 @@ A. repo  : audio/sample still exactly 354 MP3 (0 new repo MP3 · no audio/b2/) �
            B2_AUDIO_MAP 1,500 keys / 1,500 unique ids (Survival 750 + Patterns 750) / 0 overlap with the
            sample map · audio/b2_map.json mirror (1,500 keys · survival 750) · legacy keys intact ·
            1호기 anchors unchanged + 2호기 anchors mapped · index.html app.js?v=20261230b2pro1500 +
-           styles.css?v=20261230btn + id="vipPass" + privacy.html
+           styles.css?v=20261231emg + id="vipPass" + privacy.html
 B. http  : all 354 repo-local sample MP3 → 200 (localhost)
 C. js    : sampleAudioFile() = repo-local first → B2 URL second → null (smart TTS) third
 D. ui    : guest Pro lock kept · Pro → Survival sv-hotel-48 (1.0x & 0.8x) + Patterns pt-b-66 ex1+ex2 ·
@@ -142,8 +142,8 @@ def main():
           {'missing_legacy': [k for k in legacy_probe if mp.get(k) != legacy_probe[k]],
            'bad_w1': [k for k in w1_probe if bm.get(k) != w1_probe[k]],
            'bad_w2': [k for k in w2_probe if bm.get(k) != w2_probe[k]]})
-    check('repo: index.html loads ' + VER + ' · styles.css?v=20261230btn kept · id="vipPass" · privacy.html kept',
-          ('<script src="%s"></script>' % VER) in idx and 'styles.css?v=20261230btn' in idx
+    check('repo: index.html loads ' + VER + ' · styles.css?v=20261231emg kept · id="vipPass" · privacy.html kept',
+          ('<script src="%s"></script>' % VER) in idx and 'styles.css?v=20261231emg' in idx
           and 'id="vipPass"' in idx and os.path.exists(os.path.join(ROOT, 'privacy.html')), '')
     md5s = [hashlib.md5(open(os.path.join(ROOT, 'audio/sample', s + '.mp3'), 'rb').read()).hexdigest() for s in sample_files]
     check('repo: 354 sample MP3 all distinct (md5) · every B2 clip id unique',

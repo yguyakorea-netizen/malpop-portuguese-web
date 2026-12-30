@@ -662,11 +662,10 @@ html { color-scheme: light only; }
 .emg-bar { margin: 4px 16px 12px; background: #fff; border: 1.5px solid var(--accent-line); border-radius: 22px; padding: 12px 13px 11px; box-shadow: var(--shadow); }
 .emg-title { font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; color: var(--accent-d); }
 .emg-grid { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 8px; }
-@media (min-width: 640px) { .emg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.emg-btn { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 8px 12px; border-radius: 16px; background: var(--accent-soft); border: 1.5px solid var(--accent-line); color: var(--ink); text-decoration: none; transition: transform .12s; }
+.emg-btn { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; min-height: 58px; padding: 8px 12px; border-radius: 16px; background: var(--accent-soft); border: 1.5px solid var(--accent-line); color: var(--ink); text-decoration: none; transition: transform .12s; }
 .emg-btn:active { transform: scale(.98); }
 .emg-btn b { flex: none; font-size: 26px; font-weight: 800; letter-spacing: -.02em; color: #fff; background: var(--accent-btn); border-radius: 12px; padding: 3px 10px; line-height: 1.15; }
-.emg-btn span { font-size: 12px; font-weight: 800; line-height: 1.3; color: var(--ink); }
+.emg-btn span { font-size: 12px; font-weight: 800; line-height: 1.3; color: var(--ink); min-width: 0; }
 .emg-note { margin-top: 8px; font-size: 11.5px; font-weight: 600; color: var(--ink-2); line-height: 1.45; }
 @media (min-width: 900px) { .emg-bar { margin: 4px 32px 12px; } }
 
@@ -952,6 +951,7 @@ html { color-scheme: light only; }
   .mode-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* ═════════ Emergency numbers: 4 buttons — 2 × 2 on mobile, one row of 4 from 640px ═════════ */
+/* ═════════ Emergency numbers: 4 buttons — 2 × 2 on mobile (1 column under 360px), one row of 4 from 900px ═════════ */
 .emg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 640px) { .emg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 359px) { .emg-grid { grid-template-columns: 1fr; } }
+@media (min-width: 900px) { .emg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

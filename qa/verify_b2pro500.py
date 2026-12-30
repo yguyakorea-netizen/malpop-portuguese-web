@@ -129,8 +129,8 @@ def main():
           and all(bm.get(k) == v.split('/')[-1] and ('portuguese/audio/b2/' + bm.get(k, '')) == v for k, v in new_probe.items()),
           {'missing_legacy': [k for k in legacy_probe if mp.get(k) != legacy_probe[k]],
            'bad_new': [k for k in new_probe if 'portuguese/audio/b2/' + bm.get(k, '?') != new_probe[k]]})
-    check('repo: index.html loads ' + VER + ' · styles.css?v=20261230btn kept · id="vipPass" · privacy.html kept',
-          ('<script src="%s"></script>' % VER) in idx and 'href="styles.css?v=20261230btn' in idx
+    check('repo: index.html loads ' + VER + ' · styles.css?v=20261231emg kept · id="vipPass" · privacy.html kept',
+          ('<script src="%s"></script>' % VER) in idx and 'href="styles.css?v=20261231emg' in idx
           and 'id="vipPass"' in idx and os.path.exists(os.path.join(ROOT, 'privacy.html')), '')
     md5s = [hashlib.md5(open(os.path.join(ROOT, 'audio/sample', s + '.mp3'), 'rb').read()).hexdigest() for s in sample_files]
     check('repo: 354 sample MP3 all distinct (md5) · every new B2 clip id unique',

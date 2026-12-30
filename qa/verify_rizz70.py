@@ -19,7 +19,7 @@ import argparse, functools, http.server, json, os, re, socketserver, subprocess,
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-CFG = {'repo': 'malpop-portuguese-web', 'site': 'pt', 'API': 'MalPopPT', 'PRO_KEY': 'malpop_pt_pro_v1', 'PREFIX': 'portuguese/', 'SAMPLE': 354, 'TOTAL': 200, 'CHIP': '💘 Rizz · 200', 'STYLES': 'styles.css?v=20261230btn', 'SAMPLE_CARD': 'rz-cute-01', 'SITE': 'pt', 'VOICE': 'pt-BR-FranciscaNeural'}
+CFG = {'repo': 'malpop-portuguese-web', 'site': 'pt', 'API': 'MalPopPT', 'PRO_KEY': 'malpop_pt_pro_v1', 'PREFIX': 'portuguese/', 'SAMPLE': 354, 'TOTAL': 200, 'CHIP': '💘 Rizz · 200', 'STYLES': 'styles.css?v=20261231emg', 'SAMPLE_CARD': 'rz-cute-01', 'SITE': 'pt', 'VOICE': 'pt-BR-FranciscaNeural'}
 VER = 'app.js?v=20261230rizz70'
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/portuguese/audio/b2/'
 OUT_DIR = '/workspace/work-rizz-5/out/pt'
@@ -134,8 +134,8 @@ def main():
           meta['count'] == 1570 and meta['map'] == bm and len(meta.get('rizz', [])) == 70 and meta['prefix'] == 'portuguese/'
           and meta['dir'] == 'audio/b2/',
           {'count': meta.get('count'), 'map_eq': meta['map'] == bm, 'rizz': len(meta.get('rizz', []))})
-    check('repo: index.html loads ' + VER + ' · styles link kept (' + 'styles.css?v=20261230btn' + ') · id="vipPass" · privacy.html kept',
-          ('<script src="%s"></script>' % VER) in idx and 'styles.css?v=20261230btn' in idx and 'id="vipPass"' in idx and os.path.exists(os.path.join(ROOT, 'privacy.html')), '')
+    check('repo: index.html loads ' + VER + ' · styles link kept (' + 'styles.css?v=20261231emg' + ') · id="vipPass" · privacy.html kept',
+          ('<script src="%s"></script>' % VER) in idx and 'styles.css?v=20261231emg' in idx and 'id="vipPass"' in idx and os.path.exists(os.path.join(ROOT, 'privacy.html')), '')
     check('repo: #rizzChip quick-jump chip in index.html (data-i18n="rizzChip") + app.js rizzChip ×10 languages + click handler',
           'id="rizzChip"' in idx and 'data-i18n="rizzChip"' in idx and app.count('rizzChip') >= 10 and "closest('#rizzChip')" in app,
           {'i18n': app.count('rizzChip')})

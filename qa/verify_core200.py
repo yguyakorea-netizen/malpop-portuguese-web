@@ -5,7 +5,7 @@
 Checks
   A. Repo: audio/sample 354 files (154 legacy + 200 new: Survival 100 sv/svx/svy · Patterns 100 pt-*-ex*) ·
      SAMPLE_AUDIO_MAP 354 keys → 354 unique files · legacy 154 entries byte-identical · index.html app.js?v=20261230rizz70 ·
-     styles.css?v=20261230btn · privacy.html · id="vipPass" untouched
+     styles.css?v=20261231emg · privacy.html · id="vipPass" untouched
   B. Local/LIVE HTTP: all 354 sample MP3 return 200 · new 200 map entries resolve to audio/sample/<id>.mp3
   C. UI: Survival sv-airport-03 Listen 1.0x → 0.8x → 🔁 3x loop (1.0→0.8→1.0) · new ext3 situation banco2 svy-banco2-001
   D. UI: Patterns SAMPLE pt-b-05 ex1/ex2 · polite pt-p-05 ex1 · PRO pt-b-11 guest-locked → Pro record → plays pt-b-11-ex1
@@ -150,8 +150,8 @@ def main():
     check('repo: +200 new clips = Survival 100 (sv-*/svx-*/svy-*) + Patterns 100 (pt-*-ex*) · legacy 154 preserved',
           len(new_files) == 200 and len(sv_new) == 100 and len(pt_new) == 100,
           {'new': len(new_files), 'sv': len(sv_new), 'pt': len(pt_new), 'legacyManifest': len(legacy_files)})
-    check('repo: index.html loads ' + VER + ' · styles.css?v=20261230btn intact · privacy.html · id="vipPass" in index.html',
-          ('<script src="%s"></script>' % VER) in idx and 'styles.css?v=20261230btn' in idx
+    check('repo: index.html loads ' + VER + ' · styles.css?v=20261231emg intact · privacy.html · id="vipPass" in index.html',
+          ('<script src="%s"></script>' % VER) in idx and 'styles.css?v=20261231emg' in idx
           and os.path.exists(os.path.join(ROOT, 'privacy.html')) and 'id="vipPass"' in idx, '')
     samples = ['sv-airport-03', 'svy-banco2-001', 'svy-restaurante2-003', 'pt-b-05-ex1', 'pt-p-10-ex2', 'pt-b-11-ex1', 'pt-p-20-ex2']
     check('repo: new MP3 sizes ≥ 800 B (24 kHz mono 48 kbps)', all(os.path.getsize(os.path.join(ROOT, 'audio/sample', s + '.mp3')) >= 800 for s in samples), samples)
