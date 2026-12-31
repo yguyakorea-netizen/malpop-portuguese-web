@@ -115,11 +115,11 @@ def main():
     if live:
         base = LIVE
         http_check(LIVE, 'LIVE')
-        app = urllib.request.urlopen(LIVE + 'app.js?v=20261231b2pro8570', timeout=20).read().decode('utf-8', 'ignore')
+        app = urllib.request.urlopen(LIVE + 'app.js?v=20261231b2pro9570', timeout=20).read().decode('utf-8', 'ignore')
         idx = urllib.request.urlopen(LIVE + '?qa=' + str(int(time.time())), timeout=20).read().decode('utf-8', 'ignore')
-        check('LIVE: app.js?v=20261231b2pro8570 · SAMPLE_AUDIO_MAP 354 · index.html cache-bust',
-              'app.js?v=20261231b2pro8570' in idx and app.count('audio/sample/') >= 354 and 'SAMPLE_AUDIO_MAP' in app,
-              [app.count('audio/sample/'), 'app.js?v=20261231b2pro8570' in idx])
+        check('LIVE: app.js?v=20261231b2pro9570 · SAMPLE_AUDIO_MAP 354 · index.html cache-bust',
+              'app.js?v=20261231b2pro9570' in idx and app.count('audio/sample/') >= 354 and 'SAMPLE_AUDIO_MAP' in app,
+              [app.count('audio/sample/'), 'app.js?v=20261231b2pro9570' in idx])
     else:
         srv, port = start_server()
         base = 'http://127.0.0.1:%d/' % port
@@ -148,8 +148,8 @@ def main():
               appSrc: (document.querySelector('script[src*="app.js"]') || {}).getAttribute ? document.querySelector('script[src*="app.js"]').getAttribute('src') : '',
               pro: window.MalPopPT ? window.MalPopPT.isPro() : null
             })""")
-            check('API: MalPopPT.sampleAudioMap 354 · app.js?v=20261231b2pro8570 · Pro locked (false)',
-                  info['hasPT'] and info['map'] == 354 and info['appSrc'] == 'app.js?v=20261231b2pro8570' and info['pro'] is False, info)
+            check('API: MalPopPT.sampleAudioMap 354 · app.js?v=20261231b2pro9570 · Pro locked (false)',
+                  info['hasPT'] and info['map'] == 354 and info['appSrc'] == 'app.js?v=20261231b2pro9570' and info['pro'] is False, info)
 
             miss = pg.evaluate("""(keys) => { const out = []; for (const k of keys) { if (!window.MalPopPT.sampleAudioFile(k)) out.push(k); } return out; }""", KEYS)
             check('API: sampleAudioFile resolves all 355 manifest keys (354 unique files)', len(miss) == 0, miss[:8])
