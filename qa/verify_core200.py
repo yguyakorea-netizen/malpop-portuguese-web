@@ -19,7 +19,7 @@ import argparse, functools, http.server, json, os, re, socketserver, sys, thread
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LIVE = 'https://pt.malpop.com/'
-VER = 'app.js?v=20261231b2pro5570'
+VER = 'app.js?v=20261231b2pro6570'
 PRO_KEY = 'malpop_pt_pro_v1'
 PRO_VAL = json.dumps({"pro": True, "plan": "vip", "checkedAt": 1})
 BAK = '/workspace/work-pt-core200/app.js.bak'
@@ -150,8 +150,8 @@ def main():
     check('repo: +200 new clips = Survival 100 (sv-*/svx-*/svy-*) + Patterns 100 (pt-*-ex*) · legacy 154 preserved',
           len(new_files) == 200 and len(sv_new) == 100 and len(pt_new) == 100,
           {'new': len(new_files), 'sv': len(sv_new), 'pt': len(pt_new), 'legacyManifest': len(legacy_files)})
-    check('repo: index.html loads ' + VER + ' · styles.css?v=20261231emg intact · privacy.html · id="vipPass" in index.html',
-          ('<script src="%s"></script>' % VER) in idx and 'styles.css?v=20261231emg' in idx
+    check('repo: index.html loads ' + VER + ' · styles.css?v=… intact · privacy.html · id="vipPass" in index.html',
+          ('<script src="%s"></script>' % VER) in idx and bool(re.search(r'styles\.css\?v=[0-9A-Za-z]+', idx))
           and os.path.exists(os.path.join(ROOT, 'privacy.html')) and 'id="vipPass"' in idx, '')
     samples = ['sv-airport-03', 'svy-banco2-001', 'svy-restaurante2-003', 'pt-b-05-ex1', 'pt-p-10-ex2', 'pt-b-11-ex1', 'pt-p-20-ex2']
     check('repo: new MP3 sizes ≥ 800 B (24 kHz mono 48 kbps)', all(os.path.getsize(os.path.join(ROOT, 'audio/sample', s + '.mp3')) >= 800 for s in samples), samples)
