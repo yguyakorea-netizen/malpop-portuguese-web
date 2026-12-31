@@ -142,8 +142,8 @@ def repo_checks(target):
           all(w not in app + idx + man + pkg + rdm for w in
               ('Business English', 'Inglês natural', 'Inglés natural', 'Anglais naturel', 'Natürliches Englisch',
                '自然英语', '自然な英語', '自然스러운', 'ภาษาอังกฤษธรรมชาติ', 'Business-Englisch', '영어', '英語')))
-    check('[%s] repo: index.html meta 16,000 · og-card ?v=16000 · app.js?v=20261231b2pro6570' % target,
-          '16,000 items' in idx and 'og-card.png?v=16000' in idx and 'app.js?v=20261231b2pro6570' in idx)
+    check('[%s] repo: index.html meta 16,000 · og-card ?v=16000 · app.js?v=20261231b2pro7570' % target,
+          '16,000 items' in idx and 'og-card.png?v=16000' in idx and 'app.js?v=20261231b2pro7570' in idx)
     check('[%s] repo: manifest + package show 16,000' % target, '16,000-item' in pkg and '16,000 items' in man)
     files = ['data-vocab-13.js', 'data-vocab-14.js', 'data-patterns-ext2.js', 'data-survival-3.js']
     check('[%s] repo: new lazy packs exist and are wired' % target,
@@ -180,7 +180,7 @@ def run(target):
         tabs = pg.eval_on_selector_all('.mode-tab', 'els => els.map(e => e.textContent.trim())')
         check('[%s] 9 tabs with live counts (Vocab 7,000 · Survival 3,485 · Patterns 4,300 · Glue 200)' % target,
               len(tabs) == 9 and any('7,000' in x for x in tabs) and any('4,300' in x for x in tabs)
-              and any('3,485' in x for x in tabs) and any('(400)' in x and 'PT' in x for x in tabs) and any('Glue Words (200)' in x for x in tabs), tabs)
+              and any('3,485' in x for x in tabs) and any('(400)' in x and 'PT' in x for x in tabs) and any(re.search(r'Glue Words\s*\(200\)', x) for x in tabs), tabs)
         hero = pg.text_content('#heroSub')
         check('[%s] Hero subtitle shows live counts (7,000 vocab · 3,485 survival · 4,300 patterns · 200 glue words)' % target,
               '7,000 vocab' in hero and '3,485 survival' in hero and '4,300 patterns' in hero and '200 glue words' in hero, hero[:140])
