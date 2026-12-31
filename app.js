@@ -87,6 +87,18 @@
     return v != null ? v : '';
   }
   function pick(localized) { return localized && localized[state.lang] != null ? localized[state.lang] : (localized ? localized.ko : ''); }
+  /* Patterns ext2 (1,000) ship slot/nuance as {en, ko, ja, zh} objects — older packs use plain strings.
+     Read through locText() so a card can never print "[object Object]" (falls back to en → ko → first string). */
+  function locText(v) {
+    if (v == null) return '';
+    if (typeof v === 'string') return v;
+    if (typeof v !== 'object') return String(v);
+    if (v[state.lang] != null && v[state.lang] !== '') return String(v[state.lang]);
+    if (v.en != null && v.en !== '') return String(v.en);
+    if (v.ko != null && v.ko !== '') return String(v.ko);
+    for (var k in v) if (Object.prototype.hasOwnProperty.call(v, k) && v[k] != null && v[k] !== '') return String(v[k]);
+    return '';
+  }
 
   /* ═══════════════ Data access ═══════════════ */
   function pronData() { return window.MALPOP_PT_PRON || { groups: [], items: [] }; }
@@ -11933,7 +11945,7 @@
       if (state.patLevel !== 'all' && it.level !== state.patLevel) return false;
       if (!q) return true;
       var lv = patLevel(it.level);
-      var parts = [it.formula, it.slot, it.nuance, lv ? pickL(lv, 'name') : ''];
+      var parts = [it.formula, locText(it.slot), locText(it.nuance), lv ? pickL(lv, 'name') : ''];
       (it.ex || []).forEach(function (e) { parts.push(e.h, e.n); });
       return norm(parts.join(' ')).indexOf(q) !== -1;
     });
@@ -11989,8 +12001,8 @@
         (it.tier === 'sample' ? '<span class="sample-badge">' + esc(t('sample')) + '</span>' : '<span class="pro-badge">👑 ' + esc(t('pro')) + '</span>') +
       '</div>' +
       '<div class="pat-formula notranslate" lang="pt-BR" translate="no">' + formulaHtml(it.formula) + '</div>' +
-      '<div class="pat-slot"><span class="pat-slot-lbl">' + esc(t('patSlotTag')) + '</span><p class="notranslate" lang="pt-BR" translate="no">' + esc(it.slot) + '</p></div>' +
-      '<div class="tip-box"><span class="tip-tag">' + esc(t('patNuanceTag')) + '</span><p class="notranslate" lang="pt-BR" translate="no">' + esc(it.nuance) + '</p></div>' +
+      '<div class="pat-slot"><span class="pat-slot-lbl">' + esc(t('patSlotTag')) + '</span><p class="notranslate" lang="pt-BR" translate="no">' + esc(locText(it.slot)) + '</p></div>' +
+      '<div class="tip-box"><span class="tip-tag">' + esc(t('patNuanceTag')) + '</span><p class="notranslate" lang="pt-BR" translate="no">' + esc(locText(it.nuance)) + '</p></div>' +
       '<div class="pat-exs">' + (it.ex || []).map(function (e, i) { return patExHtml(e, i, it.id); }).join('') + '</div>' +
       (locked ? '<button class="lock-row" type="button" data-pro="patterns">' + esc(t('survLock')) + ' <span class="lock-arrow">›</span></button>' : '') +
     '</article>';
@@ -13746,8 +13758,8 @@
       add('rizz', it.id, it.line, '', it.use, it.line, 'pt-BR', it.use + ' ' + (g ? gsL(g, 'name') : ''));
     });
     patternsData().items.forEach(function (it) {
-      var lv = patLevel(it.level), e0 = (it.ex && it.ex[0]) || { h: it.formula, n: it.nuance };
-      var extra = it.formula + ' ' + it.slot + ' ' + it.nuance + ' ' + (lv ? gsL(lv, 'name') : '') + ' ' +
+      var lv = patLevel(it.level), e0 = (it.ex && it.ex[0]) || { h: it.formula, n: locText(it.nuance) };
+      var extra = it.formula + ' ' + locText(it.slot) + ' ' + locText(it.nuance) + ' ' + (lv ? gsL(lv, 'name') : '') + ' ' +
         (it.ex || []).map(function (e) { return e.h + ' ' + e.n; }).join(' ');
       add('patterns', it.id, e0.h, '', e0.n, e0.h, 'pt-BR', extra);
     });
@@ -13932,7 +13944,7 @@
     if (kind === 'patterns') {
       return patFiltered().map(function (it) {
         var e = (it.ex && it.ex[0]) ? it.ex[0].h : it.formula;
-        return { main: e, en: e, mean: it.nuance, meaningLang: 'en-US' };
+        return { main: e, en: e, mean: locText(it.nuance), meaningLang: 'en-US' };
       });
     }
     if (kind === 'business') {
