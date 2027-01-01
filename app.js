@@ -19909,9 +19909,9 @@
        love · O seu sorriso melhora o meu dia. → rz-cute-01 · audio/sample/rz-cute-01.mp3 (local)
        work · Vamos começar a reunião, por favor. → vb-work-02 (polite) · Backblaze B2 vb-work-02-polite.mp3 */
   var WHY_SCENES = {
-    travel: { text: "Um café expresso, por favor.", roman: "oong ka-FEH esh-PREH-soo, por fah-VOR", t: { "en": "An espresso, please.", "ko": "에스프레소 한 잔 주세요.", "ja": "エスプレッソを一つお願いします。", "zh": "请给我一杯浓缩咖啡。", "es": "Un espresso, por favor.", "th": "ขอเอสเปรสโซ่หนึ่งแก้ว", "fr": "Un espresso, s'il vous plaît.", "de": "Einen Espresso, bitte.", "id": "Satu espresso, tolong.", "pt": "Um café expresso, por favor." } },
-    love: { text: "O seu sorriso melhora o meu dia.", roman: "oh seh-oo sor-REE-zoo meh-LYOH-rah oh meh-oo JEE-ah", t: { "en": "Your smile makes my day better.", "ko": "네 미소 덕분에 내 하루가 더 좋아져.", "ja": "あなたの笑顔で私の一日が良くなる。", "zh": "你的笑容让我的一天更美好。", "es": "Tu sonrisa mejora mi día.", "th": "รอยยิ้มของคุณทำให้วันของฉันดีขึ้น", "fr": "Ton sourire rend ma journée plus belle.", "de": "Dein Lächeln macht meinen Tag schöner.", "id": "Senyummu membuat hariku lebih baik.", "pt": "O seu sorriso melhora o meu dia." } },
-    work: { text: "Vamos começar a reunião, por favor.", roman: "VAH-moosh ko-meh-SAR ah reh-oo-nee-OWNG, por fah-VOR", t: { "en": "Let's start the meeting, please.", "ko": "회의를 시작하겠습니다.", "ja": "会議を始めましょう。", "zh": "我们开始开会吧。", "es": "Empecemos la reunión, por favor.", "th": "เริ่มประชุมได้เลย", "fr": "Commençons la réunion, s'il vous plaît.", "de": "Beginnen wir bitte mit der Besprechung.", "id": "Mari kita mulai rapatnya.", "pt": "Vamos começar a reunião, por favor." } }
+    travel: { text: "Um café expresso, por favor.", roman: "oong ka-FEH esh-PREH-soo, por fah-VOR", phon: { ko: "움 카페 에슈프레수, 푸르 파보르.", ja: "ウム カフェ エシュプレッス、プル ファヴォール。" }, t: { "en": "An espresso, please.", "ko": "에스프레소 한 잔 주세요.", "ja": "エスプレッソを一つお願いします。", "zh": "请给我一杯浓缩咖啡。", "es": "Un espresso, por favor.", "th": "ขอเอสเปรสโซ่หนึ่งแก้ว", "fr": "Un espresso, s'il vous plaît.", "de": "Einen Espresso, bitte.", "id": "Satu espresso, tolong.", "pt": "Um café expresso, por favor." } },
+    love: { text: "O seu sorriso melhora o meu dia.", roman: "oh seh-oo sor-REE-zoo meh-LYOH-rah oh meh-oo JEE-ah", phon: { ko: "우 세우 소리주 멜료라 우 메우 디아.", ja: "ウ セウ ソリージュ メリョーラ ウ メウ ディア。" }, t: { "en": "Your smile makes my day better.", "ko": "네 미소 덕분에 내 하루가 더 좋아져.", "ja": "あなたの笑顔で私の一日が良くなる。", "zh": "你的笑容让我的一天更美好。", "es": "Tu sonrisa mejora mi día.", "th": "รอยยิ้มของคุณทำให้วันของฉันดีขึ้น", "fr": "Ton sourire rend ma journée plus belle.", "de": "Dein Lächeln macht meinen Tag schöner.", "id": "Senyummu membuat hariku lebih baik.", "pt": "O seu sorriso melhora o meu dia." } },
+    work: { text: "Vamos começar a reunião, por favor.", roman: "VAH-moosh ko-meh-SAR ah reh-oo-nee-OWNG, por fah-VOR", phon: { ko: "바무슈 쿠메사르 아 레우니앙, 푸르 파보르.", ja: "ヴァムシュ クメサル ア レウニャン、プル ファヴォール。" }, t: { "en": "Let's start the meeting, please.", "ko": "회의를 시작하겠습니다.", "ja": "会議を始めましょう。", "zh": "我们开始开会吧。", "es": "Empecemos la reunión, por favor.", "th": "เริ่มประชุมได้เลย", "fr": "Commençons la réunion, s'il vous plaît.", "de": "Beginnen wir bitte mit der Besprechung.", "id": "Mari kita mulai rapatnya.", "pt": "Vamos começar a reunião, por favor." } }
   };
   var whySceneId = null;
   var whyPlayingBtn = null;
@@ -19926,13 +19926,39 @@
     try { return sampleAudioFile(sc.text); } catch (e) { return null; }
   }
 
+  /* 🈯 WHY pronunciation line — follows the UI language's own script:
+     ko UI → natural Hangul pronunciation · ja UI → natural Katakana pronunciation
+     · pt UI → the Portuguese original itself (no extra line) · every other UI → the existing Easy Phonetic roman line. */
+  function whyPhonFor(sc) {
+    if (!sc) return '';
+    if (state.lang === 'ko') return (sc.phon && sc.phon.ko) || sc.roman || '';
+    if (state.lang === 'ja') return (sc.phon && sc.phon.ja) || sc.roman || '';
+    if (state.lang === 'pt') return '';
+    return sc.roman || '';
+  }
+  function whyPhonLang(sc) {
+    if (state.lang === 'ko' && sc && sc.phon && sc.phon.ko) return 'ko';
+    if (state.lang === 'ja' && sc && sc.phon && sc.phon.ja) return 'ja';
+    return 'pt-Latn';
+  }
+  function whyPaintPhon(sc) {
+    var rom = $('#whyRoman');
+    if (!rom) return;
+    var txt = whyPhonFor(sc);
+    rom.textContent = txt;
+    rom.lang = whyPhonLang(sc);
+    rom.hidden = !txt;
+  }
+
   function whySyncLang() {
     var p1 = $('#whyPlay1x'), p08 = $('#whyPlaySlow');
     if (p1) p1.setAttribute('aria-label', t('whyPlayAria'));
     if (p08) p08.setAttribute('aria-label', t('whySlowAria'));
     if (!whySceneId) return;
+    var sc = whyScene(whySceneId);
     var mean = $('#whyMeaning');
-    if (mean) mean.textContent = whyMeaningFor(whyScene(whySceneId));
+    if (mean) mean.textContent = whyMeaningFor(sc);
+    whyPaintPhon(sc);
   }
 
   function whyPaint() {
@@ -19957,9 +19983,9 @@
     if (!sc) return;
     whySceneId = sceneId;
     whyErred = false;
-    var card = $('#whyCard'), el = $('#whyTarget'), rom = $('#whyRoman'), mean = $('#whyMeaning');
+    var card = $('#whyCard'), el = $('#whyTarget'), mean = $('#whyMeaning');
     if (el) el.textContent = sc.text;
-    if (rom) rom.textContent = sc.roman;
+    whyPaintPhon(sc);
     if (mean) mean.textContent = whyMeaningFor(sc);
     if (card) card.hidden = false;
     $$('.why-chip').forEach(function (b) {
@@ -20104,6 +20130,7 @@
     speakLoop3: speakLoop3,
     whyScenes: WHY_SCENES,
     whySelect: whySelect,
+    whyPhonFor: whyPhonFor,
     whyPlay: whyPlay,
     whyState: whyState,
     sampleAudioMap: SAMPLE_AUDIO_MAP,
