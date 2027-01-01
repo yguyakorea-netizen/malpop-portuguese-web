@@ -19,7 +19,7 @@ import argparse, functools, http.server, json, os, re, socketserver, sys, thread
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LIVE = 'https://pt.malpop.com/'
-VER = 'app.js?v=20270101b2pro14888'
+VER = 'app.js?v=20270101b2pro15888'
 PRO_KEY = 'malpop_pt_pro_v1'
 PRO_VAL = json.dumps({"pro": True, "plan": "vip", "checkedAt": 1})
 BAK = '/workspace/work-pt-core200/app.js.bak'
