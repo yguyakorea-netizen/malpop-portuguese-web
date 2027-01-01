@@ -69,6 +69,8 @@ python3 qa/verify_b2pro8570.py                  # ☁️ B2 PRO 8,570 (portugues
 python3 qa/verify_b2pro9570.py                  # ☁️ B2 PRO 9,570 (portuguese/audio/b2/) QA · 10호기 — B2 intercepted (0 Class B)
 python3 qa/verify_b2pro10570.py                  # ☁️ B2 PRO 10,570 (portuguese/audio/b2/) QA · 11호기 — B2 intercepted (0 Class B)
 python3 qa/verify_b2pro10888.py                  # ☁️ B2 PRO 10,888 (portuguese/audio/b2/) QA · 12호기 피날레 — B2 intercepted (0 Class B)
+python3 qa/verify_b2pro11888.py                  # ☁️ B2 PRO 11,888 (portuguese/audio/b2/) QA · 13호기 — B2 intercepted (0 Class B)
+python3 qa/verify_b2pro12888.py                  # ☁️ B2 PRO 12,888 (portuguese/audio/b2/) QA · 14호기 — B2 intercepted (0 Class B)
 python3 qa/verify_sample_mp3.py                  # → qa/out/report_sample_mp3.txt (30 checks · 354 files)
 python3 qa/verify_sample_mp3.py --live           # live QA + evidence downloads/pt-sample-mp3-live-2026-12-30.png
 python3 qa/verify_16000.py --target live         # same against https://pt.malpop.com/ + evidence screenshot
