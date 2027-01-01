@@ -12,7 +12,7 @@ A. repo  : audio/sample still exactly 354 MP3 (0 new repo MP3 · no audio/b2/) �
            Patterns PRO 100% · Rizz PRO 100% · Vibe PRO 100% · Glue PRO 100% · Textbook PRO 100% ·
            Regional PRO 100% (480/480 unique PRO texts) · Vocab PRO 2,922/13,670 rows mapped (1,000 new · 10,748 left) ·
            legacy keys intact · 1호기~16호기 anchors unchanged + 17호기 anchors mapped ·
-           index.html app.js?v=20270101b2pro15888 + styles.css?v=… link kept + id="vipPass" + privacy.html
+           index.html app.js?v=20270101onvia1 + styles.css?v=… link kept + id="vipPass" + privacy.html
 B. http  : all 354 repo-local sample MP3 → 200 (localhost)
 C. js    : sampleAudioFile() = repo-local first → B2 URL second → null (smart TTS) third (wave-15 keys too)
 D. ui    : guest Pro lock kept (tb-13 · rg-br-07 · gw-169 · rg-br-117 · voc-greet-06 · voc-verb-36 · voc-adj2-037) · Pro → Textbook tb-13 textbook + real ·
@@ -40,7 +40,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-VER = 'app.js?v=20270101b2pro15888'
+VER = 'app.js?v=20270101onvia1'
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/portuguese/audio/b2/'
 PRO_KEY = 'malpop_pt_pro_v1'
 PRO_VAL = json.dumps({"pro": True, "plan": "vip", "checkedAt": int(time.time() * 1000)})
