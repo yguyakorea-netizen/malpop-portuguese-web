@@ -36,9 +36,9 @@
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="styles.css?v=20261231ux2">
+<link rel="stylesheet" href="styles.css?v=20270102why">
 <link rel="stylesheet" href="stamp.css?v=20261231c">
-<link rel="stylesheet" href="hermes.css?v=20261231hermes1">
+<link rel="stylesheet" href="hermes.css?v=20270102why">
 <style id="rizzQuickCss">
   .rizz-quick { margin: 8px 16px 0; display: flex; justify-content: center; }
   .rizz-quick-chip { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #FFB38A; background: linear-gradient(135deg, #FFF6EF, #FFE3D1); color: #B23A00; font: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; box-shadow: 0 3px 8px -4px rgba(255,94,26,.45); cursor: pointer; white-space: nowrap; max-width: 100%; }
@@ -202,8 +202,27 @@
       <div class="mascot"><img class="notranslate" src="assets/malpop-3d-handflag-portuguese-mascot.webp?v=20270101bg" alt="Malpopi, the MalPop Portuguese 3D mascot holding a miniature Brazilian flag" width="76" height="76" decoding="async"></div>
       <div class="hero-txt">
         <span class="streak" id="streakBadge">🔥 Day 1 streak</span>
-        <h1 id="heroTitle" data-i18n-html="heroTitle">Speak real Brazilian Portuguese,<br>one pop at a time.</h1>
-        <p class="hero-sub" id="heroSub" data-i18n="heroSub">45 sounds · 7,000 vocab · 100 vibe · 200 rizz · 4,300 patterns · 3,485 survival · 400 Brazil vs Portugal · 270 textbook vs real · 200 glue words</p>
+        <h1 id="heroTitle" data-i18n-html="heroTitle">Connect warmly,<br>joke easily, and<br>speak real Portuguese.</h1>
+      </div>
+    </div>
+    <!-- ✨ WHY → listen: 3-second scene chips + slim sample card (existing native MP3 only · no new audio) -->
+    <div class="why-try" id="whyTry">
+      <div class="why-chips" role="tablist" aria-label="Pick a scene" data-i18n-aria="whySceneAria">
+        <button class="why-chip" type="button" role="tab" aria-selected="false" data-scene="travel" aria-controls="whyCard"><span class="why-chip-ico" aria-hidden="true">✈️</span><span data-i18n="whyChipTravel">Travel</span></button>
+        <button class="why-chip" type="button" role="tab" aria-selected="false" data-scene="love" aria-controls="whyCard"><span class="why-chip-ico" aria-hidden="true">💕</span><span data-i18n="whyChipLove">Love &amp; Daily</span></button>
+        <button class="why-chip" type="button" role="tab" aria-selected="false" data-scene="work" aria-controls="whyCard"><span class="why-chip-ico" aria-hidden="true">💼</span><span data-i18n="whyChipWork">Work &amp; Opportunity</span></button>
+      </div>
+      <div class="why-card" id="whyCard" role="tabpanel" aria-live="polite" hidden>
+        <div class="why-card-txt">
+          <p class="why-target" id="whyTarget" lang="pt-BR"></p>
+          <p class="why-roman" id="whyRoman"></p>
+          <p class="why-meaning" id="whyMeaning"></p>
+        </div>
+        <div class="why-actions">
+          <button class="why-play" type="button" id="whyPlay1x" data-rate="1" aria-label="Play at 1.0x"><span class="why-play-ico" aria-hidden="true">🔊</span><span>1.0x</span></button>
+          <button class="why-play" type="button" id="whyPlaySlow" data-rate="0.8" aria-label="Play slowly at 0.8x"><span class="why-play-ico" aria-hidden="true">🐢</span><span>0.8x</span></button>
+        </div>
+        <audio id="whyAudio" preload="none"></audio>
       </div>
     </div>
     <div class="phon-row">
@@ -216,6 +235,7 @@
         <span class="slider"></span>
       </label>
     </div>
+    <p class="hero-trust" id="heroTrust" data-i18n="heroTrust">16,000 items · 16,242 native AI MP3 · by ONVIA</p>
   </section>
 
   <!-- 💘 Rizz quick-jump chip → Vibe tab · Rizz mode (10 UI languages · data-i18n="rizzChip") -->
@@ -576,7 +596,7 @@
 <script src="data-vibe.js?v=200"></script>
 <script src="data-rizz.js?v=200"></script>
 <script src="data-regional.js?v=200"></script>
-<script src="app.js?v=20270101onvia1"></script>
+<script src="app.js?v=20270102whyhero"></script>
 <script src="tab-polish.js?v=20261231ux" defer></script>
 <script src="scroll-tabs.js?v=20261231a" defer></script>
 <!-- ✨ MalPop Passport Stamp (Daily Passport Stamp) — listen to one line a day → a quiet orange stamp (localStorage · 0 cost) -->
