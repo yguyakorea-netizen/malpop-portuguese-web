@@ -143,8 +143,8 @@ def repo_checks(target):
           all(w not in app + idx + man + pkg + rdm for w in
               ('Business English', 'Inglês natural', 'Inglés natural', 'Anglais naturel', 'Natürliches Englisch',
                '自然英语', '自然な英語', '自然스러운', 'ภาษาอังกฤษธรรมชาติ', 'Business-Englisch', '영어', '英語')))
-    check('[%s] repo: index.html meta 16,200 · og-card ?v=16200 · app.js?v=20270102biz200' % target,
-          '16,200 items' in idx and 'og-card.png?v=16200' in idx and 'app.js?v=20270102biz200' in idx)
+    check('[%s] repo: index.html meta 16,200 · og-card ?v=16200 · app.js?v=20270102biz200b' % target,
+          '16,200 items' in idx and 'og-card.png?v=16200' in idx and 'app.js?v=20270102biz200b' in idx)
     check('[%s] repo: manifest + package show 16,200' % target, '16,200-item' in pkg and '16,200' in man)
     files = ['data-vocab-13.js', 'data-vocab-14.js', 'data-patterns-ext2.js', 'data-survival-3.js']
     check('[%s] repo: new lazy packs exist and are wired' % target,
