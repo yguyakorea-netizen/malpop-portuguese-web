@@ -4,6 +4,14 @@ Real Brazilian Portuguese one pop at a time — a mobile-first, zero-build stati
 (`en · ko · ja · zh · es · th · fr · de · id · pt`).
 
 
+## 🧳 Travel Survival v3.0 — top search box + 1-line category accordion (2027-01-02 · en · pt · tl 공통)
+
+- **① Top search first** — `#sitSearchInput` (placeholder follows the UI language via `data-i18n-ph="survSearch"`) → instant matching sub-situation chips + phrase cards (`#sitSearchPanel`) · `×` clears and returns to the categories · empty state in the UI language.
+- **② 1-line category accordion `#sitAccordion`** — 8 groups (Departure & arrival · Hotel & stays · Restaurant, café & market · Taxi, transit & rental car · Shopping, bank & post · Hospital, emergency & admin · Sightseeing, shows & leisure · Daily life & services) + ⭐ Saved row · **collapsed by default** · 29 situations covered once (sum 3,485 · 0 dup · 0 missing) → tap = sub-situation chips (localized category names) → phrase cards 12 at a time → `Show more`.
+- **③ Nothing lost** — cards still come from `app.js` `survCard` via `MalPopPT._survCard` (🔊 1.0x · 🐢 0.8x · 🔁 3x · ⭐ · 🔁 Review · PRO lock sheet) · 🎧 Hands-free listens to the open category or search (`state.survCat` / `survQuery` kept in sync) · 🎟️ Klook · 🚨 emergency numbers · 🖼️ wallpaper kept below the accordion · `audio/` · `B2_AUDIO_MAP` untouched · 11 UI languages for group names, 1-line subtitles, result/empty copy (`sit-accordion.js` + `sit-accordion.css`, `app.js` renderSurv delegate).
+- **④ Numbers (390×844)** — collapsed document height 6,250 → 2,590 px (-58.6%) · 9 rows + search box all visible on the first screen · `qa/verify_sit_accordion_20270102.py` 68/68 LOCAL PASS (same script with `--live` after deploy).
+
+
 ## 🚇 Commute 10 — 10-minute audio · offline pack · story card (2027-01-02 · 서버비 ₩0)
 
 - **① 10-minute commute audio** — slim navy home row `#cmEntryMount` (right under the hero) → `#cmSheet`: 4 themes × 20 lines, all existing native MP3s (0 new clips): ✈️ Airport & Survival (survival: airport · immigration · hotel · transport · hospital · emergency), ☕ Food & Café (cafe · restaurant · shopping), 🏠 Home & Errands (lazy ensureData('survx' → data-survival-2.js): banco · aluguel · correio · carro), 🔖 Favorites (your ⭐ `malpop_pt_saved_v1` bookmarks, up to 20). Each line: 1.0x → 2.6 s follow-along pause → 0.8x → next, looped until the 10:00 timer ends · Media Session API (lock-screen play / pause / prev / next) · cream `#FAF7F2` / deep-navy `#15243F` mini player `#cmBar` · daily 600 s allowance (`malpop_pt_commute_daily_v1`) → Pro modal, Pro unlimited.
@@ -69,6 +77,7 @@ Plus: 🔥 Daily 3-Min Quest + flame calendar · 🔁 Review Notebook (SRS 1·3�
 
 ```bash
 python3 -m http.server 8790                      # http://127.0.0.1:8790/
+python3 qa/verify_sit_accordion_20270102.py # 🧳 Travel Survival v3.0 accordion (68 checks · local) · --live for https://pt.malpop.com/
 python3 qa/verify_core200.py                     # → qa/out/report_core200.txt (28 checks · 354 clips)
 python3 qa/verify_core200.py --live              # same against https://pt.malpop.com/
 python3 qa/verify_biz200.py                      # 💼 Business Portuguese 200 + B2 16,088 + Search 16,200 (local)
