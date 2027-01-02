@@ -3,6 +3,14 @@
 Real Brazilian Portuguese one pop at a time — a mobile-first, zero-build static web app for **10 learner UI languages**
 (`en · ko · ja · zh · es · th · fr · de · id · pt`).
 
+
+## 🚇 Commute 10 — 10-minute audio · offline pack · story card (2027-01-02 · 서버비 ₩0)
+
+- **① 10-minute commute audio** — slim navy home row `#cmEntryMount` (right under the hero) → `#cmSheet`: 4 themes × 20 lines, all existing native MP3s (0 new clips): ✈️ Airport & Survival (survival: airport · immigration · hotel · transport · hospital · emergency), ☕ Food & Café (cafe · restaurant · shopping), 🏠 Home & Errands (lazy ensureData('survx' → data-survival-2.js): banco · aluguel · correio · carro), 🔖 Favorites (your ⭐ `malpop_pt_saved_v1` bookmarks, up to 20). Each line: 1.0x → 2.6 s follow-along pause → 0.8x → next, looped until the 10:00 timer ends · Media Session API (lock-screen play / pause / prev / next) · cream `#FAF7F2` / deep-navy `#15243F` mini player `#cmBar` · daily 600 s allowance (`malpop_pt_commute_daily_v1`) → Pro modal, Pro unlimited.
+- **② Offline pack** — Cache API `malpop-pt-offline-v1` stores audio files only (no Service Worker) · progress `n / 20` · size · Remove · cached clips play as blob URLs with an `OFFLINE` badge.
+- **③ Story card** — share icon `[data-cm-share]` on every unlocked card (`.card-top` / `.pat-top` / `.tb-top` / `.cmp-row`) → 1080 × 1920 canvas (MalPop Portuguese · line · phonetic · meaning · `pt.malpop.com · by ONVIA`) → Save image / Web Share · 11-language UI (en · ko · ja · zh · es · th · fr · de · id · pt) · `commute.js` + `commute.css` · app.js hooks `_toast` / `_phon` / `_clip` / `_stopMedia` + `onOtherAudio` on every audio start (playing any other card pauses Commute 10).
+
+
 ## Tabs (10)
 
 | # | Tab | Items | Notes |
