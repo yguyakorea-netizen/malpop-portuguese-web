@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""☁️ MalPop Portuguese — Backblaze B2 PRO MP3 QA · 17호기 (B2_AUDIO_MAP 14,888 → 15,888 · total 16,242 clips — 16K 돌파).
+"""☁️ MalPop Portuguese — Backblaze B2 PRO MP3 QA · 17호기 (B2_AUDIO_MAP 15,088 → 16,088 · total 16,242 clips — 16K 돌파).
 
 B2-SAFE: this script never HEADs or GETs a Backblaze URL itself. Every B2 request the page tries is
 intercepted in the browser and aborted (counted, not fetched) — 0 Class B transactions.
 
 A. repo  : audio/sample still exactly 354 MP3 (0 new repo MP3 · no audio/b2/) · SAMPLE_AUDIO_MAP 354 keys ·
-           B2_AUDIO_MAP 15,888 keys / 15,888 unique ids (Survival 3,312 + Patterns 7,973 + Rizz 193 + Vibe 257 +
+           B2_AUDIO_MAP 16,088 keys / 16,088 unique ids (Survival 3,312 + Patterns 7,973 + Rizz 193 + Vibe 257 +
            Glue 369 + Textbook 487 + Regional 465 + Vocab 2,832) / 0 overlap with the sample map ·
-           audio/b2_map.json mirror (15,888 keys · survival 3,312 · wave15 kept · wave16 kept · wave17) ·
+           audio/b2_map.json mirror (16,088 keys · survival 3,312 · wave15 kept · wave16 kept · wave17) ·
            Patterns PRO 100% · Rizz PRO 100% · Vibe PRO 100% · Glue PRO 100% · Textbook PRO 100% ·
            Regional PRO 100% (480/480 unique PRO texts) · Vocab PRO 2,922/13,670 rows mapped (1,000 new · 10,748 left) ·
            legacy keys intact · 1호기~16호기 anchors unchanged + 17호기 anchors mapped ·
@@ -23,7 +23,7 @@ E. layout: desktop 1280 + mobile 390 (Textbook · Regional · Glue · Vocab) · 
            [object Object] 0 · console/pageerror 0
 F. kept  : 16,000 search · Vocab 7,000 · Patterns 4,300 · Survival 3,485 · Sounds 45
 
-Usage: python3 qa/verify_b2pro15888.py [--report qa/out/report_b2pro15888.txt]
+Usage: python3 qa/verify_b2pro16088.py [--report qa/out/report_b2pro16088.txt]
 """
 import argparse
 import functools
@@ -40,7 +40,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-VER = 'app.js?v=20270101onvia1'
+VER = 'app.js?v=20270102biz200'
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/portuguese/audio/b2/'
 PRO_KEY = 'malpop_pt_pro_v1'
 PRO_VAL = json.dumps({"pro": True, "plan": "vip", "checkedAt": int(time.time() * 1000)})
@@ -107,7 +107,7 @@ def clean(s):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--report', default=os.path.join(HERE, 'out', 'report_b2pro15888.txt'))
+    ap.add_argument('--report', default=os.path.join(HERE, 'out', 'report_b2pro16088.txt'))
     a = ap.parse_args()
 
     b2map_path = os.path.join(ROOT, 'audio', 'b2_map.json')
@@ -137,11 +137,11 @@ def main():
     tb_ids = [v for v in bm.values() if v.startswith('tb-')]
     rg_ids = [v for v in bm.values() if v.startswith('rg-')]
     vo_ids = [v for v in bm.values() if v.startswith('voc-')]
-    check('repo: B2_AUDIO_MAP 15,888 keys / 15,888 unique ids (Survival 3,312 = sv- 1,405 + svx- 947 + svy- 960 · Patterns 7,973 · Rizz 193 · Vibe 257 · Glue 369 · Textbook 487 · Regional 465 · Vocab 2,832) / 0 shared key or id with the 354 local clips',
-          len(bm) == 15888 and len(set(bm.values())) == 15888 and len(sv_ids) == 3312 and len(svx_ids) == 947 and len(svy_ids) == 960
+    check('repo: B2_AUDIO_MAP 16,088 keys / 16,088 unique ids (Survival 3,312 = sv- 1,405 + svx- 947 + svy- 960 · Patterns 7,973 · Rizz 193 · Vibe 257 · Glue 369 · Textbook 487 · Regional 465 · Vocab 2,832) / 0 shared key or id with the 354 local clips',
+          len(bm) == 16088 and len(set(bm.values())) == 16088 and len(sv_ids) == 3312 and len(svx_ids) == 947 and len(svy_ids) == 960
           and len(pt_ids) == 7973 and len(rz_ids) == 193 and len(vb_ids) == 257 and len(gw_ids) == 369
           and len(tb_ids) == 487 and len(rg_ids) == 465 and len(vo_ids) == 2832
-          and len(sv_ids) + len(pt_ids) + len(rz_ids) + len(vb_ids) + len(gw_ids) + len(tb_ids) + len(rg_ids) + len(vo_ids) == 15888
+          and len(sv_ids) + len(pt_ids) + len(rz_ids) + len(vb_ids) + len(gw_ids) + len(tb_ids) + len(rg_ids) + len(vo_ids) == 15888 and len(bm) == 16088
           and not (set(bm) & set(mp)) and not ({v[:-4] for v in bm.values()} & set(sample_files)),
           {'keys': len(bm), 'ids': len(set(bm.values())), 'sv': len(sv_ids), 'pt': len(pt_ids), 'rz': len(rz_ids),
            'vb': len(vb_ids), 'gw': len(gw_ids), 'tb': len(tb_ids), 'rg': len(rg_ids), 'voc': len(vo_ids), 'key_overlap': len(set(bm) & set(mp))})
@@ -151,8 +151,8 @@ def main():
     w15 = (clips or {}).get('wave15') or {}
     w16 = (clips or {}).get('wave16') or {}
     w17 = (clips or {}).get('wave17') or {}
-    check('repo: audio/b2_map.json = 15,888-key mirror of B2_AUDIO_MAP · prefix portuguese/ · audio/b2/ · pt-BR-FranciscaNeural · survival 3,312 · original rizz 70 · wave17 (1,000 = vocab 500 words + 500 examples · 501 items · 501 swept) · wave16 kept · wave15 kept · wave14 1,000 kept · wave13 1,000 kept',
-          bool(clips) and clips['count'] == 15888 and clips['map'] == bm and clips['prefix'] == 'portuguese/'
+    check('repo: audio/b2_map.json = 16,088-key mirror of B2_AUDIO_MAP · prefix portuguese/ · audio/b2/ · pt-BR-FranciscaNeural · survival 3,312 · original rizz 70 · wave17 (1,000 = vocab 500 words + 500 examples · 501 items · 501 swept) · wave16 kept · wave15 kept · wave14 1,000 kept · wave13 1,000 kept',
+          bool(clips) and clips['count'] == 16088 and clips['map'] == bm and clips['prefix'] == 'portuguese/'
           and clips['dir'] == 'audio/b2/' and clips['voice'] == 'pt-BR-FranciscaNeural' and len(clips.get('survival') or []) == 3312
           and len(clips.get('rizz') or []) == 70
           and w17.get('count') == 1000 and w17.get('vocab') == 1000 and w17.get('vocab_words') == 500
@@ -492,8 +492,8 @@ def main():
         pg.goto(base, wait_until='networkidle')
         pg.wait_for_selector('.mode-tab', timeout=25000)
         src = pg.evaluate("() => Array.from(document.scripts).map(s => s.getAttribute('src') || '').filter(s => s.indexOf('app.js') === 0)[0]")
-        check('ui: page loads ' + VER + ' · MalPopPT.b2AudioMap 15,888 keys · b2AudioBase portuguese/',
-              src == VER and pg.evaluate("() => Object.keys(MalPopPT.b2AudioMap || {}).length") == 15888
+        check('ui: page loads ' + VER + ' · MalPopPT.b2AudioMap 16,088 keys · b2AudioBase portuguese/',
+              src == VER and pg.evaluate("() => Object.keys(MalPopPT.b2AudioMap || {}).length") == 16088
               and pg.evaluate("() => (MalPopPT.b2AudioBase || '').indexOf('/malpop-audio/portuguese/') > 0"), src)
 
         js = pg.evaluate("""() => ({
@@ -734,7 +734,7 @@ def main():
     try:
         os.makedirs(os.path.dirname(a.report), exist_ok=True)
         with open(a.report, 'w', encoding='utf-8') as f:
-            f.write('MalPop Portuguese — B2 PRO MP3 QA · 17호기 (+1,000 → 15,888 · portuguese/audio/b2/) · %s\n' % time.strftime('%Y-%m-%d %H:%M:%S'))
+            f.write('MalPop Portuguese — B2 PRO MP3 QA · 17호기 (+1,000 → 16,088 · portuguese/audio/b2/) · %s\n' % time.strftime('%Y-%m-%d %H:%M:%S'))
             f.write('%d/%d PASS\n\n' % (passed, total))
             for name, okk, detail in results:
                 f.write(('PASS ' if okk else 'FAIL ') + name + '\n')

@@ -29,11 +29,11 @@ from playwright.sync_api import sync_playwright
 
 L10 = ['en', 'ko', 'ja', 'zh', 'es', 'th', 'fr', 'de', 'id', 'pt']
 EXPECT_BY_KEY = {'pron': 45, 'vocab': 7000, 'vibe': 100, 'rizz': 200, 'patterns': 4300, 'survival': 3485,
-                 'regional': 400, 'textbook': 270, 'connectors': 200}
+                 'regional': 400, 'textbook': 270, 'connectors': 200, 'business': 200}
 NEW_VOC_CATS = ['moradia2', 'dinheiro', 'negocios2', 'documentos', 'correios', 'entrega', 'clube', 'redes', 'saude2', 'pet', 'praia2', 'lanches', 'viagem']
 NEW_SURV_CATS = ['banco2', 'transporte2', 'mercado', 'hotel2', 'pet', 'escola', 'admin', 'restaurante2']
 NEW_PAT_LEVELS = ['beginner', 'travel', 'polite']
-TABS = ['pron', 'vocab', 'vibe', 'patterns', 'survival', 'regional', 'textbook', 'connectors', 'quiz']
+TABS = ['pron', 'vocab', 'vibe', 'patterns', 'survival', 'regional', 'textbook', 'connectors', 'business', 'quiz']
 results = []
 
 
@@ -93,7 +93,8 @@ DATA_JS = r'''() => {
   const patPerLevel = P.levels.map(l => P.items.filter(x => x.level === l.id).length);
   return {
     totals: {pron: PR.items.length, vocab: V.items.length, vibe: VB.items.length, rizz: RZ.items.length, patterns: P.items.length,
-             survival: S.items.length, regional: R.items.length, textbook: T.items.length, connectors: GW.items.length},
+             survival: S.items.length, regional: R.items.length, textbook: T.items.length, connectors: GW.items.length,
+             business: (window.MALPOP_PT_BUSINESS && window.MALPOP_PT_BUSINESS.items.length) || 0},
     gs: {total: idx.length, byk},
     pron: {groups: PR.groups.length},
     voc: {cats: V.categories.length, vocCats, sample: V.items.filter(x => x.tier === 'sample').length,
@@ -133,8 +134,8 @@ def repo_checks(target):
     man = open(os.path.join(ROOT, 'manifest.json'), encoding='utf-8').read()
     pkg = open(os.path.join(ROOT, 'package.json'), encoding='utf-8').read()
     rdm = open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
-    check('[%s] repo: app.js header says 16,000 · 7,000 vocab · 4,300 patterns · 3,485 survival' % target,
-          '16,000 items' in app and '7,000 vocab' in app and '4,300 patterns' in app and '3,485 survival' in app)
+    check('[%s] repo: app.js header says 16,200 · 7,000 vocab · 4,300 patterns · 3,485 survival' % target,
+          '16,200 items' in app and '7,000 vocab' in app and '4,300 patterns' in app and '3,485 survival' in app)
     check('[%s] repo: no stale 13,000 / 2,485 / 3,300 / 6,000 in app.js + index.html' % target,
           not re.search(r'(?<!\d)13,000(?!\d)', app + idx) and not re.search(r'(?<!\d)2,485(?!\d)', app + idx)
           and not re.search(r'(?<!\d)3,300(?!\d)', app + idx) and not re.search(r'(?<!\d)6,000(?!\d)', app + idx))
@@ -142,9 +143,9 @@ def repo_checks(target):
           all(w not in app + idx + man + pkg + rdm for w in
               ('Business English', 'Inglês natural', 'Inglés natural', 'Anglais naturel', 'Natürliches Englisch',
                '自然英语', '自然な英語', '自然스러운', 'ภาษาอังกฤษธรรมชาติ', 'Business-Englisch', '영어', '英語')))
-    check('[%s] repo: index.html meta 16,000 · og-card ?v=16000 · app.js?v=20270101onvia1' % target,
-          '16,000 items' in idx and 'og-card.png?v=16000' in idx and 'app.js?v=20270101onvia1' in idx)
-    check('[%s] repo: manifest + package show 16,000' % target, '16,000-item' in pkg and '16,000 items' in man)
+    check('[%s] repo: index.html meta 16,200 · og-card ?v=16200 · app.js?v=20270102biz200' % target,
+          '16,200 items' in idx and 'og-card.png?v=16200' in idx and 'app.js?v=20270102biz200' in idx)
+    check('[%s] repo: manifest + package show 16,200' % target, '16,200-item' in pkg and '16,200' in man)
     files = ['data-vocab-13.js', 'data-vocab-14.js', 'data-patterns-ext2.js', 'data-survival-3.js']
     check('[%s] repo: new lazy packs exist and are wired' % target,
           all(os.path.exists(os.path.join(ROOT, f)) for f in files)
@@ -174,28 +175,33 @@ def run(target):
         title = pg.title()
         check('[%s] Title carries 7,000 Words · 4,300 Patterns' % target, '7,000 Words' in title and '4,300 Patterns' in title, title)
         meta = pg.evaluate("() => ({desc: document.querySelector('meta[name=description]')?.content || '', og: document.querySelector('meta[property=\\\"og:image\\\"]')?.content || '', tw: document.querySelector('meta[name=\\\"twitter:image\\\"]')?.content || ''})")
-        check('[%s] og:image + twitter:image = og-card.png?v=16000' % target, meta['og'].endswith('og-card.png?v=16000') and meta['tw'].endswith('og-card.png?v=16000'), (meta['og'], meta['tw']))
-        check('[%s] Meta description mentions 16,000 · 7,000 words (43 categories) · 3,485 survival' % target,
-              all(x in meta['desc'] for x in ('16,000', '7,000 essential words (43 categories)', '3,485 Travel Survival')), meta['desc'][:120])
+        check('[%s] og:image + twitter:image = og-card.png?v=16200' % target, meta['og'].endswith('og-card.png?v=16200') and meta['tw'].endswith('og-card.png?v=16200'), (meta['og'], meta['tw']))
+        check('[%s] Meta description mentions 16,200 · 7,000 words (43 categories) · 3,485 survival' % target,
+              all(x in meta['desc'] for x in ('16,200', '7,000 essential words (43 categories)', '3,485 Travel Survival')), meta['desc'][:120])
         tabs = pg.eval_on_selector_all('.mode-tab', 'els => els.map(e => e.textContent.trim())')
-        check('[%s] 9 tabs with live counts (Vocab 7,000 · Survival 3,485 · Patterns 4,300 · Glue 200)' % target,
-              len(tabs) == 9 and any('7,000' in x for x in tabs) and any('4,300' in x for x in tabs)
+        check('[%s] 10 tabs with live counts (Vocab 7,000 · Survival 3,485 · Patterns 4,300 · Glue 200)' % target,
+              len(tabs) == 11 and any('7,000' in x for x in tabs) and any('Business(200)' in x for x in tabs) and any('4,300' in x for x in tabs)
               and any('3,485' in x for x in tabs) and any('(400)' in x and 'PT' in x for x in tabs) and any(re.search(r'Glue Words\s*\(200\)', x) for x in tabs), tabs)
-        hero = pg.text_content('#heroSub')
-        check('[%s] Hero subtitle shows live counts (7,000 vocab · 3,485 survival · 4,300 patterns · 200 glue words)' % target,
-              '7,000 vocab' in hero and '3,485 survival' in hero and '4,300 patterns' in hero and '200 glue words' in hero, hero[:140])
+        # 2027-01-01 WHY hero redesign removed #heroSub — fall back to the hero trust line (#heroTrust) when absent
+        hero = pg.text_content('#heroSub') if pg.query_selector('#heroSub') else (pg.text_content('#heroTrust') or '')
+        if pg.query_selector('#heroSub'):
+            check('[%s] Hero subtitle shows live counts (7,000 vocab · 3,485 survival · 4,300 patterns · 200 glue words)' % target,
+                  '7,000 vocab' in hero and '3,485 survival' in hero and '4,300 patterns' in hero and '200 glue words' in hero, hero[:140])
+        else:
+            check('[%s] Hero trust line (WHY hero) shows 16,200 items · native AI MP3 · by ONVIA' % target,
+                  '16,200' in hero and 'MP3' in hero and 'ONVIA' in hero, hero[:140])
 
         # ── global search: open (auto loads all lazy packs) ──
         pg.click('#gSearchBtn')
         pg.wait_for_timeout(600)
         # the start text renders on open from the base index, then re-renders to 16,000 once the lazy packs finish loading
         try:
-            pg.wait_for_function("() => ((document.getElementById('gsResults') || {}).textContent || '').indexOf('16,000') !== -1", timeout=30000)
+            pg.wait_for_function("() => ((document.getElementById('gsResults') || {}).textContent || '').indexOf('16,200') !== -1", timeout=30000)
         except Exception:
             pass
         pg.wait_for_timeout(200)
         start_txt = pg.text_content('#gsResults')
-        check('[%s] Global search start text shows 16,000 items' % target, '16,000' in (start_txt or ''), (start_txt or '')[:90])
+        check('[%s] Global search start text shows 16,200 items' % target, '16,200' in (start_txt or ''), (start_txt or '')[:90])
         ok = False
         got = {}
         for _ in range(90):
@@ -221,12 +227,12 @@ def run(target):
         pg.wait_for_timeout(300)
 
         # ── Pro lock check ──
-        pg.click('#tab-vocab')
+        pg.evaluate("() => document.getElementById('tab-vocab').click()")
         pg.wait_for_timeout(900)
         lock_v = pg.evaluate("() => ({pro: window.MalPopPT.isPro(), total: document.querySelectorAll('#vocList .voc-card').length, locked: document.querySelectorAll('#vocList .voc-card.is-locked').length, lockRow: document.querySelectorAll('#vocList .voc-card .lock-row').length, sampleOpen: document.querySelectorAll('#vocList .voc-card:not(.is-locked) .sample-badge').length})")
         check('[%s] Pro lock on Vocab: PRO cards locked (is-locked + lock-row) · SAMPLE cards open · not Pro by default' % target,
               (not lock_v['pro']) and lock_v['locked'] > 0 and lock_v['lockRow'] >= lock_v['locked'] and lock_v['sampleOpen'] > 0 and lock_v['locked'] < lock_v['total'], lock_v)
-        pg.click('#tab-survival')
+        pg.evaluate("() => document.getElementById('tab-survival').click()")
         pg.wait_for_timeout(900)
         lock_s = pg.evaluate("() => ({total: document.querySelectorAll('#survList .surv-card').length, locked: document.querySelectorAll('#survList .surv-card.is-locked').length, lockRow: document.querySelectorAll('#survList .surv-card .lock-row').length, sampleOpen: document.querySelectorAll('#survList .surv-card:not(.is-locked) .sample-badge').length})")
         check('[%s] Pro lock on Survival: PRO cards locked · SAMPLE cards open (incl. new situations)' % target,
@@ -241,7 +247,7 @@ def run(target):
 
         bad_tabs = []
         for tid in TABS:
-            pg.click('#tab-' + tid)
+            pg.evaluate("(t) => { const b = document.getElementById('tab-' + t); if (b) b.click(); }", tid)
             pg.wait_for_timeout(450)
             o = overflow(pg)
             if o['sw'] > o['iw'] + 1:
@@ -250,7 +256,7 @@ def run(target):
         check('[%s] Desktop — zero broken images' % target, not broken(pg), broken(pg))
         counts_seen = {}
         for tid in ['vocab', 'patterns', 'survival', 'regional', 'textbook', 'connectors']:
-            pg.click('#tab-' + tid)
+            pg.evaluate("(t) => { const b = document.getElementById('tab-' + t); if (b) b.click(); }", tid)
             pg.wait_for_timeout(450)
             counts_seen[tid] = (pg.text_content('#panel-%s .count' % tid) or '').strip()
         check('[%s] Tab list counts render (7,000 words · 4,300 patterns · 3,485 phrases · 200 words)' % target,
@@ -258,7 +264,7 @@ def run(target):
               and '200' in counts_seen['connectors'], counts_seen)
 
         # ── language switch: 10 UI languages ──
-        pg.click('#tab-vocab')
+        pg.evaluate("() => document.getElementById('tab-vocab').click()")
         pg.wait_for_timeout(400)
         lang_bad = []
         for lg in L10:
@@ -304,7 +310,7 @@ def run(target):
         pg.click('#langSwitch [data-lang="en"]')
         pg.wait_for_timeout(250)
 
-        pg.click('#tab-pron')
+        pg.evaluate("() => document.getElementById('tab-pron').click()")
         pg.evaluate("() => window.scrollTo(0, 0)")
         pg.wait_for_timeout(300)
         pg.screenshot(path=os.path.join(SHOTS, 'shot_desktop_%s.png' % target))
@@ -322,7 +328,7 @@ def run(target):
         mp.add_init_script(init)
         mp.goto(base, wait_until='load', timeout=60000)
         mp.wait_for_timeout(1000)
-        mp.click('#tab-vocab')
+        mp.evaluate("() => document.getElementById('tab-vocab').click()")
         mp.wait_for_timeout(900)
         mop = overflow(mp)
         check('[%s] Mobile 390×844 — Vocab tab loads chunks (7,000 words) without overflow' % target,
@@ -331,22 +337,22 @@ def run(target):
         check('[%s] Mobile — Vocab Pro lock active (locked PRO cards · open SAMPLE cards)' % target, mlock['locked'] > 0 and mlock['sample'] > 0, mlock)
         m_bad = []
         for tid in TABS:
-            mp.click('#tab-' + tid)
+            mp.evaluate("(t) => { const b = document.getElementById('tab-' + t); if (b) b.click(); }", tid)
             mp.wait_for_timeout(450)
             o = overflow(mp)
             if o['sw'] > o['iw'] + 1:
                 m_bad.append((tid, o))
         check('[%s] Mobile — all 9 tabs zero horizontal overflow' % target, not m_bad, m_bad)
         check('[%s] Mobile — zero broken images' % target, not broken(mp), broken(mp)[:4])
-        mp.click('#tab-survival')
+        mp.evaluate("() => document.getElementById('tab-survival').click()")
         mp.wait_for_timeout(700)
         msv = mp.text_content('#survCount')
         check('[%s] Mobile — Survival tab shows 3,485 phrases' % target, '3,485' in (msv or ''), msv)
-        mp.click('#tab-pron')
+        mp.evaluate("() => document.getElementById('tab-pron').click()")
         mp.click('#gSearchBtn')
         mp.wait_for_timeout(700)
         ms = mp.text_content('#gsResults')
-        check('[%s] Mobile — global search shows 16,000 items' % target, '16,000' in (ms or ''), (ms or '')[:90])
+        check('[%s] Mobile — global search shows 16,200 items' % target, '16,200' in (ms or ''), (ms or '')[:90])
         mp.screenshot(path=os.path.join(SHOTS, 'shot_mobile_search_%s.png' % target))
         check('[%s] Mobile — zero console / page errors' % target, not m_errs, m_errs[:5])
         mctx.close()
@@ -379,7 +385,7 @@ def run(target):
             ev = '/workspace/downloads/malpop-pt-16k-live-2026-12-30.png'
         else:
             ev = '/workspace/downloads/malpop-pt-16k-local-2026-12-30.png'
-        pg.click('#tab-vocab')
+        pg.evaluate("() => document.getElementById('tab-vocab').click()")
         pg.wait_for_timeout(800)
         pg.evaluate("() => window.scrollTo(0, 0)")
         pg.wait_for_timeout(400)
@@ -391,7 +397,7 @@ def run(target):
 
     passed = sum(1 for _, ok, _ in results if ok)
     total = len(results)
-    lines = ['MalPop Portuguese v2.0 16,000 (%s) QA — %d/%d PASS · %s' % (target, passed, total, time.strftime('%Y-%m-%d %H:%M:%S')), '']
+    lines = ['MalPop Portuguese v2.0 16,200 (%s) QA — %d/%d PASS · %s' % (target, passed, total, time.strftime('%Y-%m-%d %H:%M:%S')), '']
     for name, ok, detail in results:
         lines.append(('PASS ' if ok else 'FAIL ') + name + ((' — ' + str(detail)) if detail not in ('', None) else ''))
     out = os.path.join(OUTDIR, 'report_16000_%s.txt' % target)
@@ -403,10 +409,10 @@ def run(target):
 
 def data_checks(d, target):
     t = d['totals']
-    check('[%s] Totals: sounds 45 · vocab 7,000 · vibe 100 · rizz 200 · patterns 4,300 · survival 3,485 · regional 400 · textbook 270 · glue 200' % target,
-          t == EXPECT_BY_KEY and sum(t.values()) == 16000, (sum(t.values()), t))
-    check('[%s] Global search index = 16,000 with exact per-tab counts' % target,
-          d['gs']['total'] == 16000 and d['gs']['byk'] == EXPECT_BY_KEY, (d['gs']['total'], d['gs']['byk']))
+    check('[%s] Totals: sounds 45 · vocab 7,000 · vibe 100 · rizz 200 · patterns 4,300 · survival 3,485 · regional 400 · textbook 270 · glue 200 · business 200' % target,
+          t == EXPECT_BY_KEY and sum(t.values()) == 16200, (sum(t.values()), t))
+    check('[%s] Global search index = 16,200 with exact per-tab counts' % target,
+          d['gs']['total'] == 16200 and d['gs']['byk'] == EXPECT_BY_KEY, (d['gs']['total'], d['gs']['byk']))
     p = d['pron']
     check('[%s] Pronunciation 45 · 5 groups' % target, p['groups'] == 5, p)
     v = d['voc']

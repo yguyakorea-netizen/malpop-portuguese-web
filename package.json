@@ -2,7 +2,7 @@
   "name": "malpop-portuguese-web",
   "version": "2.2.0",
   "private": true,
-  "description": "MalPop Portuguese v2.0 — 16,000-item mobile-first Brazilian Portuguese learning web app for 10 learner UI languages (Capacitor/Android-ready, zero build step).",
+  "description": "MalPop Portuguese v2.0 — 16,200-item mobile-first Brazilian Portuguese learning web app for 10 learner UI languages (Capacitor/Android-ready, zero build step).",
   "scripts": {
     "serve": "python3 -m http.server 8790",
     "qa": "python3 qa/verify_16000.py --target local",
